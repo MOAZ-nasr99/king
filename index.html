@@ -675,15 +675,52 @@
         comparisons: [{ pair: "Leisure vs Pilgrimage", diff: "Resorts & relaxation vs sacred journeys." }],
         sections: { overview: `<ul dir="ltr" class="ltr-text"><li>Boardwalks, lifeguards, shrines, thermal baths.</li></ul>`, rules: ``, tables: ``, traps: `` }
       },
-      {
+            {
         id: "tourism_french",
-        title: "Français du Tourisme — Second Year",
+        title: "Français du Tourisme — Deuxième Année",
         pages: "100 Qs",
         icon: "🇫🇷",
-        desc: "Salutations, hôtellerie, verbes (être, avoir) et situations touristiques.",
-        stats: [{ val: "Présent", lbl: "Verbes" }, { val: "BB/HB/FB", lbl: "Pension" }],
-        comparisons: [{ pair: "Communicantes vs voisines", diff: "Porte intérieure commune." }],
-        sections: { overview: `<ul dir="ltr" class="ltr-text"><li>Être, avoir, chambre double, pension complète.</li></ul>`, rules: ``, tables: ``, traps: `` }
+        desc: "Vocabulaire hôtelier, réception, types de chambres, accueil client et sites touristiques d'Égypte.",
+        stats: [
+          { val: "100", lbl: "Questions uniques" },
+          { val: "Mai–Oct", lbl: "Haute saison" },
+          { val: "1970", lbl: "Haut Barrage" }
+        ],
+        comparisons: [
+          { pair: "Communicantes vs voisines vs adjacentes", diff: "Communicantes : porte intérieure commune ; voisines : mur commun sans porte ; adjacentes : proches sans être mitoyennes." },
+          { pair: "Chambre simple vs double / lits jumeaux", diff: "Simple : 1 lit / 1 personne ; double : grand lit ou 2 lits jumeaux." },
+          { pair: "Haute saison vs basse saison", diff: "Haute saison : mai à octobre ; basse saison : mi-novembre à mars." }
+        ],
+        sections: {
+          overview: `
+            <h4 dir="ltr" class="ltr-text">Vocabulaire rédactionnel & réception</h4>
+            <ul dir="ltr" class="ltr-text">
+              <li>Chambre, salle, climatisation, ordinateur, imprimante, statue, musée, vallée, rive, forteresse, étoile.</li>
+              <li>Réception : le réceptionnaire / chef de la réception, le réceptionniste, le registre, le chasseur / groom, la femme / valet de chambre.</li>
+            </ul>
+          `,
+          rules: `
+            <h4 dir="ltr" class="ltr-text">Règles d'accueil & hébergement</h4>
+            <ul dir="ltr" class="ltr-text">
+              <li>Vouvoyer le client, pas de nourriture ni de gomme à mâcher, pas d'appel personnel, sujets professionnels uniquement.</li>
+              <li>Sourire en tout temps, contact visuel rapide, bonjour dans la 1re minute, répondre au téléphone après 2 sonneries.</li>
+              <li>Chambres sans salle de bains privée : environ 20% moins chères ; taxe et service compris.</li>
+            </ul>
+          `,
+          tables: `
+            <table dir="ltr" class="ltr-text">
+              <thead><tr><th>Catégorie</th><th>Détails essentiels</th></tr></thead>
+              <tbody>
+                <tr><td>Chambres & suites</td><td>Simple, double / lits jumeaux, lit supplémentaire, duplex, suite présidentielle / directoriale, lit pliant / lit-cage / lit divan.</td></tr>
+                <tr><td>Confort & extras</td><td>Douche, salle de bains, WC communs, coffre-fort, mini-bar, blanchissage, salle de réunion / conférences / congrès.</td></tr>
+                <tr><td>Sites d'Égypte</td><td>Musée gréco-romain (1895, 27 salles), Vallée des Rois (63 tombes), Haut Barrage d'Assouan (1970, Abou Simbel / UNESCO).</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `
+            <div class="callout-trap ltr-text">Attention : distinguer tombeaux / catacombes, communicantes / voisines / adjacentes, et haute saison (mai–octobre) / basse saison (mi-novembre–mars).</div>
+          `
+        }
       },
       {
         id: "accounting",
@@ -789,14 +826,54 @@
           { topic: "Shrines", q: "What are shrines?", a: "Sacred monuments or holy sites" }
         ], "en_vocab")
       },
-      tourism_french: {
+            tourism_french: {
         name: "Français du Tourisme",
         questions: build100UniqueQuestions("tourism_french", "Français du Tourisme", [
-          { topic: "Chambre double", q: "Que signifie chambre double ?", a: "غرفة مزدوجة" },
-          { topic: "Être (nous)", q: "Quelle est la forme de être avec nous ?", a: "sommes" },
-          { topic: "Passeport", q: "Que signifie le passeport ?", a: "جواز السفر" },
-          { topic: "Pension complète", q: "Que signifie la pension complète ?", a: "إقامة كاملة (FB)" },
-          { topic: "Avoir (vous)", q: "Quelle est la forme de avoir avec vous ?", a: "avez" }
+          { topic: "Chambre", q: "Quel terme désigne une pièce d'hôtel pour dormir ?", a: "Chambre" },
+          { topic: "Salle", q: "Quel mot désigne une grande pièce ou un espace dédié ?", a: "Salle" },
+          { topic: "Climatisation", q: "Quel équipement régule la température de la pièce ?", a: "Climatisation" },
+          { topic: "Ordinateur", q: "Quel appareil informatique équipe la réception ?", a: "Ordinateur" },
+          { topic: "Imprimante", q: "Quel périphérique imprime les factures et registres ?", a: "Imprimante" },
+          { topic: "Statue", q: "Quelle œuvre sculptée représente une personne ou un dieu ?", a: "Statue" },
+          { topic: "Musée", q: "Quel lieu conserve et expose des collections culturelles ?", a: "Musée" },
+          { topic: "Vallée", q: "Quelle dépression géographique s'étend entre deux reliefs ?", a: "Vallée" },
+          { topic: "Rive", q: "Quel bord désigne le côté d'un fleuve comme le Nil ?", a: "Rive" },
+          { topic: "Forteresse", q: "Quelle construction militaire fortifiée protège un site ?", a: "Forteresse" },
+          { topic: "Étoile", q: "Quel symbole indique la catégorie d'un hôtel ?", a: "Étoile" },
+          { topic: "Tombeaux", q: "Quel terme désigne les sépultures royales de la Vallée des Rois ?", a: "Tombeaux" },
+          { topic: "Catacombes", q: "Quel réseau souterrain abrite des galeries funéraires ?", a: "Catacombes" },
+          { topic: "Chef de réception", q: "Qui dirige le service de réception à l'hôtel ?", a: "Le chef de la réception" },
+          { topic: "Réceptionniste", q: "Qui accueille et enregistre les clients à l'arrivée ?", a: "Le réceptionniste" },
+          { topic: "Registre", q: "Quel document consigne les arrivées et départs des clients ?", a: "Le registre" },
+          { topic: "Groom", q: "Quel employé en uniforme transporte les bagages ?", a: "Le chasseur / le groom" },
+          { topic: "Valet de chambre", q: "Qui assure le nettoyage et la mise en ordre des chambres ?", a: "La femme / le valet de chambre" },
+          { topic: "Chambre simple", q: "Quelle chambre dispose d'un seul lit pour une personne ?", a: "Chambre à un lit = chambre simple" },
+          { topic: "Lits jumeaux", q: "Quelle chambre propose deux lits séparés ?", a: "Chambre à deux lits = lits jumeaux" },
+          { topic: "Lit double", q: "Quelle chambre comprend un grand lit matrimonial ?", a: "Chambre à un grand lit" },
+          { topic: "Lit supplémentaire", q: "Comment nomme-t-on un couchage ajouté dans une chambre ?", a: "Chambre avec lit supplémentaire" },
+          { topic: "Duplex", q: "Quelle suite s'étend sur deux niveaux intérieurs ?", a: "Un duplex (suite sur 2 étages)" },
+          { topic: "Lit pliant", q: "Quel couchage d'appoint se replie facilement ?", a: "Le lit pliant" },
+          { topic: "Lit-cage", q: "Quel lit sécurisé est prévu pour un bébé ?", a: "Le lit-cage" },
+          { topic: "Lit divan", q: "Quel canapé convertible sert aussi de lit ?", a: "Le lit divan" },
+          { topic: "Suite", q: "Quel hébergement ressemble à un petit appartement avec salon ?", a: "La suite / chambres de luxe" },
+          { topic: "Grand standing", q: "Quelle mention désigne un hôtel de luxe 4 étoiles supérieur ?", a: "Hôtel de grand standing" },
+          { topic: "Sans bain privé", q: "Quelle réduction de prix s'applique souvent sans bain privé ?", a: "Environ 20% moins cher" },
+          { topic: "Coffre-fort", q: "Où le client range-t-il ses objets de valeur en chambre ?", a: "Le coffre individuel (coffre-fort)" },
+          { topic: "Mini-bar", q: "Quel réfrigérateur d'appoint se trouve dans la chambre ?", a: "Le mini-bar" },
+          { topic: "Blanchissage", q: "Quel service gère le lavage et le repassage du linge ?", a: "Le blanchissage" },
+          { topic: "Salle de congrès", q: "Quel espace accueille de grands rassemblements professionnels ?", a: "Salle de congrès" },
+          { topic: "Haute saison", q: "Quelle période correspond à la haute saison touristique ?", a: "De mai à octobre" },
+          { topic: "Basse saison", q: "Quelle période correspond à la basse saison touristique ?", a: "De mi-novembre à mars" },
+          { topic: "Chambres communicantes", q: "Quelles chambres sont reliées par une porte intérieure ?", a: "Chambres communicantes" },
+          { topic: "Chambres voisines", q: "Quelles chambres partagent un mur sans porte intérieure ?", a: "Chambres voisines" },
+          { topic: "Chambres adjacentes", q: "Quelles chambres sont proches sans être forcément mitoyennes ?", a: "Chambres adjacentes" },
+          { topic: "Vouvoyer", q: "Quelle forme de politesse faut-il employer avec le client ?", a: "Vouvoyer le client (vous)" },
+          { topic: "Téléphone", q: "Après combien de sonneries répond-on au téléphone ?", a: "Après 2 sonneries" },
+          { topic: "Salutation", q: "Dans quel délai adresse-t-on le premier bonjour ?", a: "Dans la 1re minute" },
+          { topic: "Musée gréco-romain", q: "En quelle année le Musée gréco-romain d'Alexandrie a-t-il ouvert ?", a: "1895 (27 salles)" },
+          { topic: "Vallée des Rois", q: "Combien de tombes compte la Vallée des Rois à Louxor ?", a: "63 tombes sur la rive ouest" },
+          { topic: "Haut Barrage", q: "En quelle année le Haut Barrage d'Assouan a-t-il été achevé ?", a: "1970" },
+          { topic: "Abou Simbel", q: "Quel temple célèbre a été sauvé par l'UNESCO ?", a: "Le temple d'Abou Simbel" }
         ], "fr_vocab")
       },
       accounting: {
@@ -1019,7 +1096,7 @@
       if (!subj || !Array.isArray(subj.questions) || !subj.questions.length) return "";
       const isForeign = FOREIGN_SUBJECTS.has(itemId);
       const dirAttr = isForeign ? ' dir="ltr"' : "";
-      const heading = isForeign ? `Questions Bank (${subj.questions.length})` : `بنك الأسئلة (${subj.questions.length})`;
+      const heading = itemId === "tourism_french" ? `Banque de questions (${subj.questions.length})` : (isForeign ? `Questions Bank (${subj.questions.length})` : `بنك الأسئلة (${subj.questions.length})`);
       return `<h4${isForeign ? ' dir="ltr" class="ltr-text"' : ""}>${heading}</h4>` + subj.questions.map((q, i) => {
         const ans = q.type === "essay" ? q.modelAnswer : (q.explanation || q.options[q.answer]);
         return `<div class="flash-card"${dirAttr}><strong>${i + 1}. ${q.q}</strong><div class="answer-chip">${ans}</div></div>`;
