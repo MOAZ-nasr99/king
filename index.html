@@ -315,7 +315,7 @@
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-600/20 text-red-200 border border-red-400/40 mb-3">King Marriott Academy • Second Year</span>
           <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">بوابة ملخصات وامتحانات الكينج</h1>
-          <p class="text-red-100/80 text-sm leading-relaxed">دفعة <span class="text-red-300 font-bold">سنة تانية</span> — <span class="text-red-300 font-bold">8 مواد</span> كاملة مع <span class="text-red-300 font-bold">60 سؤالاً متنوعاً</span> لكل مادة بدون تكرار + فيديوهات شرح.</p>
+          <p class="text-red-100/80 text-sm leading-relaxed">دفعة <span class="text-red-300 font-bold">سنة تانية</span> — <span class="text-red-300 font-bold">9 ملفات/مواد</span> كاملة + <span class="text-red-300 font-bold">بنك الـ 100 سؤال الموسع</span> بدون تكرار + فيديوهات شرح.</p>
         </div>
         <form id="loginForm" class="space-y-4">
           <div>
@@ -344,10 +344,10 @@
     <section id="mainApp" class="hidden w-full fade-in">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-red-500/25">
         <div class="flex flex-wrap gap-2">
-          <button data-tab="pdfs" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold crimson-gradient text-white shadow-md shadow-red-900/35 cursor-pointer transition">📚 ملخصات سنة تانية (8 مواد)</button>
-          <button data-tab="exams" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#1c0a0f] text-red-100 border border-red-500/35 hover:border-red-400/70 cursor-pointer transition">📝 الامتحانات (60 سؤال متنوع)</button>
+          <button data-tab="pdfs" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold crimson-gradient text-white shadow-md shadow-red-900/35 cursor-pointer transition">📚 ملخصات سنة تانية (9 ملفات)</button>
+          <button data-tab="exams" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#1c0a0f] text-red-100 border border-red-500/35 hover:border-red-400/70 cursor-pointer transition">📝 الامتحانات (60–100 سؤال)</button>
         </div>
-        <div class="glass rounded-2xl px-4 py-2 text-xs font-bold text-red-100">الامتحانات المنجزة: <span id="completedCount" class="text-red-300 font-black">0 / 8</span></div>
+        <div class="glass rounded-2xl px-4 py-2 text-xs font-bold text-red-100">الامتحانات المنجزة: <span id="completedCount" class="text-red-300 font-black">0 / 9</span></div>
       </div>
 
       <!-- تبويب الملخصات -->
@@ -355,7 +355,7 @@
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="text-2xl sm:text-3xl font-black text-red-200">ملخصات الفرقة الثانية — معهد كينج مريوط</h2>
-            <p class="text-red-100/80 text-sm mt-1">إدارة الجودة، الإحصاء السياحي، الإعلان والعلاقات العامة، إنجليزي السياحة، فرنسي السياحة، المحاسبة المالية، مقدمة إدارة الأعمال، والأجهزة والمنظمات.</p>
+            <p class="text-red-100/80 text-sm mt-1">إدارة الجودة، الإحصاء السياحي، الإعلان والعلاقات العامة، إنجليزي السياحة، فرنسي السياحة، المحاسبة المالية، مقدمة إدارة الأعمال، الأجهزة والمنظمات، وبنك الـ 100 سؤال الشامل.</p>
           </div>
           <button type="button" onclick="downloadAllPdfsPrint()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl crimson-gradient text-white font-black text-xs sm:text-sm shadow-lg shadow-red-900/35 hover:brightness-110 transition cursor-pointer">📄 PDF جميع الملخصات للحفظ والطباعة</button>
         </div>
@@ -368,14 +368,14 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-red-500/25">
             <div>
               <h2 id="examSubjectTitle" class="text-xl sm:text-2xl font-black text-red-200">امتحان المادة</h2>
-              <p id="examMetaSubtitle" class="text-xs text-red-200/70 mt-0.5">60 سؤالاً متنوعاً بدون تكرار مع تصحيح فوري وزر «تم» للمقالي.</p>
+              <p id="examMetaSubtitle" class="text-xs text-red-200/70 mt-0.5">أسئلة متنوعة بدون تكرار مع تصحيح فوري وزر «تم» للمقالي.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" data-remote-read-toggle="true" class="remote-read-btn px-3.5 py-2.5 rounded-xl bg-red-600/20 hover:bg-red-500/25 text-red-200 border border-red-400/40 text-xs sm:text-sm font-extrabold cursor-pointer transition" aria-pressed="false">تفعيل القراءة عن بُعد</button>
               <button type="button" id="resetExamBtn" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/35 text-xs sm:text-sm font-extrabold cursor-pointer transition">↺ إعادة ضبط</button>
               <button type="button" id="topStopExamBtn" class="px-3.5 py-2.5 rounded-xl bg-red-900/40 hover:bg-red-900/60 text-red-100 border border-red-500/35 text-xs sm:text-sm font-extrabold cursor-pointer transition">⏸️ عرض النتيجة</button>
               <select id="questionTypeFilter" class="px-3.5 py-2.5 rounded-xl bg-[#120609] border border-red-500/35 text-red-200 text-xs sm:text-sm font-bold">
-                <option value="all">كل الأنواع (60)</option>
+                <option value="all">كل الأنواع</option>
                 <option value="mcq">اختيارات فقط</option>
                 <option value="tf">صح وخطأ فقط</option>
                 <option value="essay">مقالي فقط</option>
@@ -475,13 +475,12 @@
       </div>
       <div class="my-4 p-4 rounded-2xl bg-[#120609]/90 border border-red-900/50 overflow-y-auto flex-1 space-y-3 text-xs sm:text-sm leading-relaxed text-red-100">
         <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-100 font-bold">
-          أهلاً بيك في بوابة الكينج (الفرقة الثانية). المنصة مقسمة لجزئين رئيسيين عشان تذاكر وتراجع بسرعة:
+          أهلاً بيك في بوابة الكينج (الفرقة الثانية). تم دمج بنك الـ 100 سؤال الموسع وملخصات الحفظ الكاملة مع جميع أدوات المنصة.
         </div>
         <ul class="list-disc pr-5 space-y-2">
-          <li><strong class="text-red-300">ملخصات PDF (8 مواد):</strong> كل مادة فيها ملخص منظم + مقارنات مباشرة + فخاخ الامتحان + بنك الأسئلة (بطاقات) مع زر إخفاء/إظهار الإجابات وبحث داخلي وطباعة/PDF.</li>
-          <li><strong class="text-red-300">الامتحانات التفاعلية (60 سؤال لكل مادة):</strong> اختيارات، صح وخطأ، ومقالي مع تصحيح فوري، زر «الإجابة» لكل سؤال، حفظ التقدم، وتسجيل الأخطاء تلقائياً لوضع «مراجعة الأخطاء فقط».</li>
+          <li><strong class="text-red-300">ملخصات PDF (9 ملفات):</strong> تشمل المواد الـ 8 الأساسية + ملخص بنك الـ 100 سؤال وجدول كلمات الإنجليزي.</li>
+          <li><strong class="text-red-300">الامتحانات التفاعلية:</strong> اختيارات، صح وخطأ، ومقالي مع تصحيح فوري، زر «الإجابة»، حفظ التقدم، وتسجيل الأخطاء تلقائياً.</li>
           <li><strong class="text-sky-300">القراءة عن بُعد:</strong> تكبير الخط وتوسيع المساحة لراحة العين أثناء المذاكرة.</li>
-          <li><strong class="text-rose-300">شرح يوتيوب:</strong> روابط شرح ومراجعة مباشرة لكل مادة من داخل الكارت أو نافذة القراءة.</li>
         </ul>
       </div>
       <div class="pt-3 border-t border-red-900/50 flex items-center justify-end gap-2">
@@ -524,6 +523,121 @@
         .trim();
     }
 
+    // بنك الـ 100 سؤال الموسع (بدون تكرار)
+    const EXPANDED_100_QUESTIONS = [
+      // 1-20 English
+      { type: "mcq", q: "What is the primary reason travelers choose leisure and recreation tourism?", options: ["To escape daily work routines, relax, and refresh their minds", "To attend compulsory corporate business meetings", "To conduct scientific research in remote areas"], answer: 0, explanation: "Leisure tourism focuses on rest, relaxation, and refreshing the mind." },
+      { type: "mcq", q: 'What does "Snorkeling" mean?', options: ["Deep-bore mining", "Swimming near the water surface using a breathing tube and mask", "Raised wooden paths built along beaches"], answer: 1, explanation: "Swimming near the water surface using a breathing tube and mask." },
+      { type: "mcq", q: "Which destination is explicitly mentioned for performing the Hajj pilgrimage?", options: ["Vatican City", "Jerusalem", "Mecca"], answer: 2, explanation: "Mecca is the destination for Hajj." },
+      { type: "mcq", q: "Unlike business travel, leisure tourism allows travelers to:", options: ["Follow rigid corporate schedules", "Set their own flexible schedules and activities", "Prohibit local exploration"], answer: 1, explanation: "Flexible schedules and activities." },
+      { type: "mcq", q: 'What is the meaning of "Rejuvenated"?', options: ["Restored to feeling fresh, energetic, and young again", "Deeply respected and honored", "Maximum amount a space can hold"], answer: 0, explanation: "Restored to feeling fresh, energetic, and young again." },
+      { type: "mcq", q: 'What do "Boardwalks" refer to?', options: ["Natural mineral water springs", "Raised wooden paths built along beaches, oceans, or lakefronts", "Quiet places for privacy"], answer: 1, explanation: "Raised wooden paths built along beaches or lakefronts." },
+      { type: "mcq", q: "What role do lifeguards play in recreational tourism?", options: ["Managing hotel room reservations", "Cooking regional dishes", "Ensuring safety during recreational water activities"], answer: 2, explanation: "Ensuring safety during recreational water activities." },
+      { type: "mcq", q: "What is the primary driving force behind religious and pilgrimage tourism?", options: ["Corporate networking", "Spiritual faith, personal devotion, and a search for inner peace", "Extreme sports"], answer: 1, explanation: "Spiritual faith, personal devotion, and inner peace." },
+      { type: "mcq", q: 'What does "Devout" mean?', options: ["Deeply religious and committed to one\'s faith", "Done at a calm pace", "A feeling of friendship and unity"], answer: 0, explanation: "Deeply religious and committed to one's faith." },
+      { type: "mcq", q: "Which architectural structures do religious tourists travel to see?", options: ["Modern warehouses", "Historic mosques, ancient cathedrals, grand temples, and revered shrines", "High-rise apartments"], answer: 1, explanation: "Historic mosques, cathedrals, temples, and shrines." },
+      { type: "tf", q: "Leisure and recreation tourism is currently the most popular form of travel around the world.", options: ["True", "False"], answer: 0, explanation: "True." },
+      { type: "tf", q: "Sightseeing tours require tourists to hurry rapidly from one monument to another without rest.", options: ["True", "False"], answer: 1, explanation: "False." },
+      { type: "tf", q: "Resort hotels generally experience their lowest occupancy during summer and winter holiday breaks.", options: ["True", "False"], answer: 1, explanation: "False." },
+      { type: "tf", q: "Regular vacations help reduce mental stress and improve overall personal health.", options: ["True", "False"], answer: 0, explanation: "True." },
+      { type: "tf", q: "Religious and pilgrimage tourism is considered a very recent trend started in the 21st century.", options: ["True", "False"], answer: 1, explanation: "False." },
+      { type: "tf", q: "Meditation and quiet prayer are central activities for religious tourists.", options: ["True", "False"], answer: 0, explanation: "True." },
+      { type: "tf", q: "Pilgrimages never involve walking along traditional historic routes.", options: ["True", "False"], answer: 1, explanation: "False." },
+      { type: "tf", q: "Blessed water and sacred souvenirs are commonly brought home by returning pilgrims.", options: ["True", "False"], answer: 0, explanation: "True." },
+      { type: "tf", q: "Shared vacation adventures tend to weaken family bonding over time.", options: ["True", "False"], answer: 1, explanation: "False." },
+      { type: "tf", q: "Local authorities manage crowd safety and safe accommodations during large religious events.", options: ["True", "False"], answer: 0, explanation: "True." },
+
+      // 21-40 Quality Management
+      { type: "mcq", q: 'من رائد مفهوم الجودة من حيث "الملاءمة للاستخدام" (Fitness for Use)؟', options: ["فيليب كروسبي", "جوزيف جوران", "أرماند فيجنباوم"], answer: 1, explanation: "جوزيف جوران." },
+      { type: "mcq", q: 'بعد جودة الخدمة الذي يعبر عن "المعرفة واللباقة وقدرة الموظف على بث الثقة" هو:', options: ["الملموسية", "الضمان (Assurance)", "التعاطف"], answer: 1, explanation: "الضمان (Assurance)." },
+      { type: "mcq", q: 'المرحلة الأولى في تطور مفهوم الجودة والتي ركزت على "اكتشاف العيوب بعد وقوعها" هي:', options: ["ضمان الجودة", "ضبط الجودة", "التفتيش (Inspection)"], answer: 2, explanation: "التفتيش (Inspection)." },
+      { type: "mcq", q: "أي مما يلي يعد معياراً لتحمل السلعة المادية للاستخدام المتكرر؟", options: ["المتانة (Durability)", "المظهر", "سهولة الاستخدام"], answer: 0, explanation: "المتانة (Durability)." },
+      { type: "mcq", q: "الخاصية التي تعني أن الخدمة تُنتج وتُستهلك في نفس الوقت هي:", options: ["التلاشي", "التزامنية (Inseparability)", "التغير"], answer: 1, explanation: "التزامنية (Inseparability)." },
+      { type: "mcq", q: "في نموذج SERVQUAL، الفرق بين معايير تصميم الخدمة والأداء الفعلي للموظفين يسمى:", options: ["فجوة المعرفة", "فجوة التسليم", "فجوة الاتصالات"], answer: 1, explanation: "فجوة التسليم." },
+      { type: "mcq", q: "تعديل الأسعار بشكل ديناميكي وفقاً للعرض والطلب لتعظيم الإيرادات يسمى:", options: ["التخصيص", "التقييس", "التسعير الديناميكي (Yield Management)"], answer: 2, explanation: "التسعير الديناميكي (Yield Management)." },
+      { type: "mcq", q: "نسبة السلع المعيبة إلى إجمالي عدد السلع المفحوصة تسمى:", options: ["معدل العيوب (Defect Rate)", "تكلفة دورة الحياة", "معدل الفشل"], answer: 0, explanation: "معدل العيوب (Defect Rate)." },
+      { type: "mcq", q: 'أداة التحليل التي تنص على أن "80% من المشاكل تنتج عن 20% من الأسباب" هي:', options: ["مخطط عظمة السمكة", "مخطط باريتو (Pareto Chart)", "المخطط الانسيابي"], answer: 1, explanation: "مخطط باريتو (Pareto Chart)." },
+      { type: "mcq", q: "النظام الوقائي العلمي الدولي لضمان سلامة الغذاء هو:", options: ["ISO 9001", "EFQM", "HACCP"], answer: 2, explanation: "HACCP." },
+      { type: "mcq", q: "نسبة الخلو من الأخطاء في منهجية Six Sigma هي:", options: ["95%", "99%", "99.99966%"], answer: 2, explanation: "99.99966%." },
+      { type: "mcq", q: "الأداة المستخدمة لتحليل البيئة الخارجية العامة (اقتصادية، سياسية، قانونية، إلخ) هي:", options: ["SWOT", "PESTEL", "CRM"], answer: 1, explanation: "PESTEL." },
+      { type: "mcq", q: "استراتيجية تقديم منافع أو خدمة متفردة تبرز قيمة أعلى مقابل سعر مرتفع هي:", options: ["السيطرة بالتكاليف", "التميز", "التركيز"], answer: 1, explanation: "التميز." },
+      { type: "tf", q: "تقتصر الجودة في السياحة والضيافة على جودة الطعام ونظافة الغرفة فقط.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — تجربة متكاملة." },
+      { type: "tf", q: "في إدارة الجودة الشاملة (TQM)، تقع مسؤولية الجودة على قسم الجودة وحده.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — مسؤولية الجميع." },
+      { type: "tf", q: "يمكن تخزين خدمة الغرفة غير المباعة لليلة وبيعها في اليوم التالي عن نفس الليلة.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — الخدمة تتلاشى." },
+      { type: "tf", q: "الموثوقية تشير إلى أداء السلعة وظيفتها باستمرار دون أعطال متكررة.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "منطقة الخطر لدرجات حرارة الطعام في نظام HACCP هي بين 5°C و 60°C.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "استراتيجية السيطرة بالتكاليف تعني بالضرورة خفض مستوى جودة الخدمة.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ." },
+      { type: "tf", q: "تحليل SWOT يدرس نقاط القوة والضعف داخلياً، والفرص والتهديدات خارجياً.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+
+      // 41-55 Statistics
+      { type: "mcq", q: "العينة التي يكون لكل مفردة من مفرداتها نفس الاحتمال في الظهور وتستخدم في المجتمع المتجانس هي:", options: ["العشوائية البسيطة", "المنتظمة", "متعددة المراحل"], answer: 0, explanation: "العشوائية البسيطة." },
+      { type: "mcq", q: "العينة التي يكون البعد بين مفرداتها متساوياً وتستخدم عندما يكون المجتمع غير متجانس هي:", options: ["الطبقية", "المنتظمة", "العشوائية البسيطة"], answer: 1, explanation: "المنتظمة." },
+      { type: "mcq", q: "وفقاً لتعريف الأمم المتحدة، السائح يقيم في البلد المزار لمدة لا تقل عن:", options: ["12 ساعة", "24 ساعة ولا تزيد عن سنة", "سنتين"], answer: 1, explanation: "24 ساعة ولا تزيد عن سنة." },
+      { type: "mcq", q: "مجموع القيم مقسوماً على عددها يُعرف بـ:", options: ["الوسيط", "المنوال", "الوسط الحسابي"], answer: 2, explanation: "الوسط الحسابي." },
+      { type: "mcq", q: "القيمة الأكثر شيوعاً أو تكراراً بين مجموعة من القيم هي:", options: ["المنوال", "الوسيط", "الوسط الحسابي"], answer: 0, explanation: "المنوال." },
+      { type: "mcq", q: "الطلب الذي يشمل الأشخاص الراغبين في السفر ولكن غير قادرين لقيود مالية أو وقتية يسمى:", options: ["الطلب الفعلي", "الطلب الكامن", "الطلب المؤجل"], answer: 1, explanation: "الطلب الكامن." },
+      { type: "mcq", q: "إذا كان معامل الارتباط يساوي (-)، فهذا يدل على وجود علاقة:", options: ["طردية", "عكسية", "منعدمة"], answer: 1, explanation: "عكسية." },
+      { type: "mcq", q: "حاصل قسمة الليالي السياحية على عدد الزائرين الوافدين يساوي:", options: ["الإيرادات السياحية", "متوسط الإقامة", "مؤشر الموسمية"], answer: 1, explanation: "متوسط الإقامة." },
+      { type: "mcq", q: "من الطرق النوعية (الكيفية) لتقدير الطلب السياحي المستقبلي:", options: ["تحليل الانحدار", "أسلوب دلفي", "تحليل السلاسل الزمنية"], answer: 1, explanation: "أسلوب دلفي." },
+      { type: "tf", q: "من عيوب الوسط الحسابي أنه يتأثر بالقيم الشاذة والمتطرفة.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "الوسيط لا يتأثر بالقيم الشاذة أو المتطرفة.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "يُعرف العرض السياحي بأنه رغبة المستهلك باقتناء السلع والخدمات السياحية.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — هذا تعريف الطلب السياحي." },
+      { type: "tf", q: "عنصر المقاومة (R) في معادلة الطلب السياحي يتناسب طردياً مع الطلب السياحي.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — عكسياً." },
+      { type: "tf", q: "الإيرادات السياحية = الليالي السياحية × متوسط الإنفاق السياحي.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "عند حساب الإنفاق السياحي للأفراد في مصر، يتم استبعاد قيمة تذاكر السفر (30%).", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+
+      // 56-70 PR & Advertising
+      { type: "mcq", q: "عملية نشر معلومات أو أخبار إيجابية عن مؤسسة أو وجهة، وغالباً تكون غير مدفوعة الأجر:", options: ["الإعلان", "الدعاية (Publicity)", "الترويج الشخصي"], answer: 1, explanation: "الدعاية (Publicity)." },
+      { type: "mcq", q: "وسيلة اتصال مدفوعة الأجر تهدف لنقل رسالة تسويقية لجمهور محدد:", options: ["الدعاية", "الإعلان (Advertising)", "العلاقات العامة"], answer: 1, explanation: "الإعلان (Advertising)." },
+      { type: "mcq", q: "الزيارات التعريفية التي تنظمها العلاقات العامة للصحفيين والمؤثرين لتجربة الوجهة تسمى:", options: ["Press Trips", "Focus Groups", "Telemarketing"], answer: 0, explanation: "Press Trips." },
+      { type: "mcq", q: 'أي مما يلي يُعد من "التشويش الدلالي" في عملية الإعلام السياحي؟', options: ["تداخل موجات الراديو", "استخدام كلمات لا يفهمها الجمهور", "سوء الطباعة"], answer: 1, explanation: "استخدام كلمات لا يفهمها الجمهور." },
+      { type: "mcq", q: "الحملات التي تطلق بعد الأوبئة أو الكوارث لاستعادة الصورة الإيجابية تسمى:", options: ["حملات التوعية", "حملات استعادة الثقة / الطوارئ", "الحملات الموسمية"], answer: 1, explanation: "حملات استعادة الثقة / الطوارئ." },
+      { type: "mcq", q: "المكون الذي يتعلق بمشاعر الفرد (الاحترام والتسامح) تجاه الثقافات الأخرى في الوعي الثقافي هو:", options: ["المعرفي", "العاطفي / الوجداني", "السلوكي"], answer: 1, explanation: "العاطفي / الوجداني." },
+      { type: "mcq", q: "من أمثلة الحملات التي أطلقتها سلسلة فنادق هيلتون لإدارة أزمة كوفيد-19:", options: ["This is Egypt", "Hilton CleanStay", "Malaysia Truly Asia"], answer: 1, explanation: "Hilton CleanStay." },
+      { type: "tf", q: "الإعلان أكثر مصداقية من الدعاية لأنه يبث عبر أطراف ثالثة كالصحفيين.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — الدعاية أكثر مصداقية." },
+      { type: "tf", q: "من تحديات الدعاية السياحية ضعف السيطرة على الرسالة وصعوبة قياس النتائج.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "التشويش الميكانيكي (تشويش القناة) ينجم عن استخدام مصطلحات لغوية غامضة.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — هذا التشويش الدلالي." },
+      { type: "tf", q: "الوعي الثقافي السياحي يقتصر فقط على المكون المعرفي دون السلوكي.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ." },
+      { type: "tf", q: 'حملة "مصر في قلوبنا" هدفت لتشجيع السياحة الداخلية.', options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "العلاقات العامة تعتبر بديلاً كاملاً عن الدعاية والإعلان.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ." },
+      { type: "tf", q: "المكون الأخلاقي في الوعي الثقافي يرتبط بعدم استغلال الثقافة المحلية لأغراض مبتذلة.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "التثقيف العارض يحدث نتيجة تعرض الفرد لوسائل الإعلام دون تخطيط سابق.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+
+      // 71-85 Business Admin
+      { type: "mcq", q: "تصنف الإدارة ضمن:", options: ["العلوم الطبيعية", "العلوم الاجتماعية", "العلوم التطبيقية البحتة"], answer: 1, explanation: "العلوم الاجتماعية." },
+      { type: "mcq", q: "قدرة المدير على الاستخدام الأمثل للموارد المتاحة في الإنتاج تسمى:", options: ["الفعالية", "الكفاءة", "الرقابة"], answer: 1, explanation: "الكفاءة." },
+      { type: "mcq", q: "المهارات التي تزداد أهميتها بشكل كبير في مستوى الإدارة العليا هي:", options: ["المهارات الفنية", "المهارات الفكرية (Conceptual)", "المهارات الحركية"], answer: 1, explanation: "المهارات الفكرية (Conceptual)." },
+      { type: "mcq", q: "المبدأ التنظيمي الذي ينص على ضرورة أن يتعامل المرؤوس مع رئيس واحد فقط هو:", options: ["التنسيق", "وحدة الرئاسة والتدرج في السلطة", "اللامركزية"], answer: 1, explanation: "وحدة الرئاسة والتدرج في السلطة." },
+      { type: "mcq", q: "أداة الرقابة التي تعبر عن الخطط الخاصة بفترة زمنية مقبلة بالكميات والأرقام هي:", options: ["الملاحظة الشخصية", "الميزانية التقديرية", "الخرائط الرقابية"], answer: 1, explanation: "الميزانية التقديرية." },
+      { type: "mcq", q: "أول خطوة في عملية صناعة القرارات الإدارية هي:", options: ["تقييم البدائل", "تحديد الأهداف بدقة", "اختيار البديل الأنسب"], answer: 1, explanation: "تحديد الأهداف بدقة." },
+      { type: "mcq", q: "المهارات التي أضافها جريفين (Griffin) إلى تصنيف كاتز للمهارات الإدارية هي:", options: ["الفنية والإنسانية", "التشخيصية والتحليلية", "اللغوية والمالية"], answer: 1, explanation: "التشخيصية والتحليلية." },
+      { type: "mcq", q: "من أهم أهداف الإدارة المالية التي تتغلب على عيوب تعظيم الأرباح:", options: ["تقليص التدريب", "تعظيم ثروة المالكين/المساهمين", "زيادة الديون"], answer: 1, explanation: "تعظيم ثروة المالكين/المساهمين." },
+      { type: "tf", q: "من أسباب النظر إلى الإدارة كعلم ظهور الثورة الصناعية وانفصال الملكية عن الإدارة.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "كلما ارتفع المستوى الإداري قلّ الوقت المستغرق في التخطيط طويل الأجل.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — زاد الوقت." },
+      { type: "tf", q: "المدير الذي لا يخطط لا يستطيع أن يراقب.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "من أسباب فشل المشروعات الصغيرة سوء الإدارة المالية ونقص الخبرة.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "المهارات الفنية تقل أهميتها في الإدارة الدنيا وتزداد في الإدارة العليا.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — العكس." },
+      { type: "tf", q: "الكفاءة تعني مدى نجاح المدير في استخدام الموارد لتحقيق الأهداف (وهو مصطلح أشمل).", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — هذا تعريف الفعالية." },
+      { type: "tf", q: "التنافسية اللحظية تركز على الفرص المستقبلية والمدى الطويل.", options: ["صح", "خطأ"], answer: 1, explanation: "خطأ — القدرة التنافسية تركز على المدى الطويل." },
+
+      // 86-100 Accounting & Organizations
+      { type: "mcq", q: "The basic accounting equation is:", options: ["Assets = Liabilities + Owner's Equity", "Assets = Liabilities - Owner's Equity", "Revenues = Expenses + Assets"], answer: 0, explanation: "Assets = Liabilities + Owner's Equity." },
+      { type: "mcq", q: "Which financial statement reports revenues and expenses?", options: ["Balance Sheet", "Income Statement", "Statement of Cash Flows"], answer: 1, explanation: "Income Statement." },
+      { type: "mcq", q: "Trademarks, goodwill, and copyrights are examples of:", options: ["Fixed assets", "Current assets", "Intangible assets"], answer: 2, explanation: "Intangible assets." },
+      { type: "mcq", q: "If a hotel has assets of $500,000 and liabilities of $200,000, owner's equity is:", options: ["$700,000", "$300,000", "$200,000"], answer: 1, explanation: "$300,000." },
+      { type: "mcq", q: "Amounts due from customers or guests (debtors) are called:", options: ["Accounts payable", "Accounts receivable", "Liabilities"], answer: 1, explanation: "Accounts receivable." },
+      { type: "tf", q: "True / False: Hotel management and hotel staff are external users of accounting information.", options: ["True", "False"], answer: 1, explanation: "False — Internal users." },
+      { type: "tf", q: "True / False: Another name for the balance sheet is the Statement of Financial Position.", options: ["True", "False"], answer: 0, explanation: "True." },
+      { type: "tf", q: "True / False: When expenses exceed revenues, the difference is called net profit.", options: ["True", "False"], answer: 1, explanation: "False — Net loss." },
+      { type: "tf", q: "True / False: Posting is the transfer of information from the journal to the ledger.", options: ["True", "False"], answer: 0, explanation: "True." },
+      { type: "mcq", q: "أول شكل من أشكال التنظيم الدولي (فشلت لعدم وجود هيكل واضح) هي:", options: ["الأمم المتحدة", "عصبة الأمم", "مجلس الأمن"], answer: 1, explanation: "عصبة الأمم." },
+      { type: "mcq", q: "الجهاز الرئيسي في الأمم المتحدة المسؤول عن حفظ السلم والأمن الدوليين ويتكون من 15 عضواً:", options: ["الجمعية العامة", "مجلس الأمن", "المجلس الاقتصادي والاجتماعي"], answer: 1, explanation: "مجلس الأمن." },
+      { type: "mcq", q: "البعثة الدبلوماسية الرئيسية التي تمثل الدولة في عاصمة الدولة المضيفة سياسياً واقتصادياً وثقافياً هي:", options: ["القنصلية", "السفارة", "مكتب الوفود"], answer: 1, explanation: "السفارة." },
+      { type: "tf", q: "تأسست منظمة الأمم المتحدة عام 1945.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "تضم الجمعية العامة للأمم المتحدة 193 دولة وتنتخب رئيساً سنوياً.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." },
+      { type: "tf", q: "يتكون المجلس الاقتصادي والاجتماعي من 54 عضواً.", options: ["صح", "خطأ"], answer: 0, explanation: "صح." }
+    ];
+
     function build60DistinctQuestions(subjectName, items, isArabic = true) {
       const pool = (items || []).filter(it => it && it.q && it.a);
       const questions = [];
@@ -563,6 +677,60 @@
     }
 
     const PDF_SUMMARIES = [
+      {
+        id: "expanded_100_guide",
+        title: "ملخص بنك الـ 100 سؤال ومنهج الحفظ الشامل",
+        pages: "6 أقسام",
+        icon: "🧠",
+        desc: "جدول كلمات الإنجليزي الكامل، قواعد الجودة، قوانين الإحصاء، مقارنة الإعلان والعلاقات العامة، مهارات الإدارة، المعادلات المحاسبية، والمنظمات الدولية.",
+        stats: [{ val: "100", lbl: "سؤال بدون تكرار" }, { val: "6 مواد", lbl: "ملخصات حفظ" }, { val: "17+", lbl: "مصطلح إنجليزي" }],
+        comparisons: [
+          { pair: "الدعاية vs الإعلان", diff: "الدعاية غير مدفوعة غالباً وأعلى مصداقية؛ الإعلان مدفوع وموجه بتحكم كامل." },
+          { pair: "الوسط الحسابي vs الوسيط", diff: "الوسط يتأثر بالقيم الشاذة؛ الوسيط لا يتأثر بها." }
+        ],
+        sections: {
+          overview: `
+            <table>
+              <thead><tr><th>الكلمة</th><th>المعنى بالعربي</th><th>التعريف المبسط</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Leisure</strong></td><td>فراغ / راحة</td><td>Time spent away from work used for rest and relaxation</td></tr>
+                <tr><td><strong>Recreation</strong></td><td>ترفيه / استجمام</td><td>Fun activities done for enjoyment when not working</td></tr>
+                <tr><td><strong>Routines</strong></td><td>روتين يومي</td><td>Regular, fixed ways or habits of doing things every day</td></tr>
+                <tr><td><strong>Resorts</strong></td><td>منتجعات</td><td>Places designed for holidays offering lodging, food, and recreation</td></tr>
+                <tr><td><strong>Retreats</strong></td><td>ملاذات / أماكن استجمام</td><td>Quiet, peaceful places used for rest and privacy</td></tr>
+                <tr><td><strong>Snorkeling</strong></td><td>الغوص بأنبوب التنفس</td><td>Swimming near the water surface using a breathing tube and mask</td></tr>
+                <tr><td><strong>Boardwalks</strong></td><td>مماشي خشبية شاطئية</td><td>Raised wooden paths built along beaches or lakefronts</td></tr>
+                <tr><td><strong>Rejuvenated</strong></td><td>مستعيد للحيوية</td><td>Restored to feeling fresh, energetic, and young again</td></tr>
+                <tr><td><strong>Pilgrimage</strong></td><td>حج / زيارة مقدسة</td><td>A journey made to a holy or sacred place for religious reasons</td></tr>
+                <tr><td><strong>Devout</strong></td><td>مؤمن / متدين</td><td>Deeply religious and committed to one's faith</td></tr>
+                <tr><td><strong>Sacred</strong></td><td>مقدس</td><td>Holy and connected to God or religion</td></tr>
+                <tr><td><strong>Shrines</strong></td><td>أضرحة / مزارات</td><td>Holy places or monuments dedicated to a sacred figure</td></tr>
+                <tr><td><strong>Meditation</strong></td><td>تأمل / تبصر</td><td>Deep, quiet thought and spiritual reflection</td></tr>
+                <tr><td><strong>Harmony</strong></td><td>تناغم / انسجام</td><td>Peaceful agreement, unity, and co-operation</td></tr>
+                <tr><td><strong>Purifying</strong></td><td>تطهير / تنقية</td><td>Cleansing or making something pure and free from sin</td></tr>
+              </tbody>
+            </table>
+          `,
+          rules: `
+            <ul>
+              <li><strong>الجودة:</strong> المطابقة للمواصفات (كروسبي)، الملاءمة للاستخدام (جوران)، أبعاد SERVQUAL الخمسة.</li>
+              <li><strong>الإحصاء:</strong> متوسط الإقامة = الليالي ÷ الوافدين | الإيرادات = الليالي × متوسط الإنفاق.</li>
+              <li><strong>إدارة الأعمال:</strong> مهارات كاتز (فنية، إنسانية، فكرية) + جريفين (تشخيصية وتحليلية).</li>
+              <li><strong>المحاسبة:</strong> Assets = Liabilities + Owner's Equity | Net Income = Revenues - Expenses.</li>
+            </ul>
+          `,
+          tables: `
+            <table>
+              <thead><tr><th>المادة / المحور</th><th>أهم نقطة حفظ</th></tr></thead>
+              <tbody>
+                <tr><td>الأمم المتحدة (1945)</td><td>الجمعية العامة 193 دولة، مجلس الأمن 15 عضواً، المجلس الاقتصادي والاجتماعي 54 عضواً</td></tr>
+                <tr><td>التمثيل الدبلوماسي</td><td>السفارة في العاصمة، القنصلية في المدن الكبرى</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">عصبة الأمم كانت أول تنظيم دولي وفشلت، وعنصر المقاومة (R) في الطلب السياحي يتناسب عكسياً لا طردياً.</div>`
+        }
+      },
       {
         id: "quality_mgmt",
         title: "ملخص إدارة الجودة في السياحة والضيافة — سنة تانية",
@@ -689,13 +857,15 @@
     ];
 
     const YOUTUBE_VIDEOS = {
+      expanded_100_guide: [
+        { label: "مراجعة شاملة لمواد الفرقة الثانية (جودة، إحصاء، محاسبة، إدارة)", url: "https://www.youtube.com/results?search_query=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9+%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9+%D9%88%D9%81%D9%86%D8%A7%D8%AF%D9%82+%D8%A7%D9%84%D9%81%D8%B1%D9%82%D8%A9+%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9" }
+      ],
       quality_mgmt: [
         { label: "شرح إدارة الجودة الشاملة (TQM) في السياحة والفنادق", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D8%A9+%D9%81%D9%8A+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9+%D9%88%D8%A7%D9%84%D8%B6%D9%8A%D8%A7%D9%81%D8%A9" },
         { label: "شرح نموذج SERVQUAL و HACCP و ISO 9001", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+SERVQUAL+HACCP+ISO+9001+%D8%B9%D8%B1%D8%A8%D9%8A" }
       ],
       statistics: [
-        { label: "شرح الإحصاء السياحي (الوسط والوسيط والمنوال)", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A+%D8%A7%D9%84%D9%88%D8%B3%D8%B7+%D9%88%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7+%D9%88%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%A7%D9%84" },
-        { label: "شرح المدى والتباين والانحراف المعياري", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%AA%D8%A8%D8%A7%D9%8A%D9%86+%D9%88%D8%A7%D9%84%D8%A7%D9%86%D8%AD%D8%B1%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D8%A7%D8%B1%D9%8A" }
+        { label: "شرح الإحصاء السياحي (الوسط والوسيط والمنوال)", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A+%D8%A7%D9%84%D9%88%D8%B3%D8%B7+%D9%88%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7+%D9%88%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%A7%D9%84" }
       ],
       pr_ads: [
         { label: "شرح الإعلان والعلاقات العامة ونموذج AIDA", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86+%D9%88%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9+AIDA" }
@@ -707,8 +877,7 @@
         { label: "Français du Tourisme & Hôtellerie", url: "https://www.youtube.com/results?search_query=Fran%C3%A7ais+du+Tourisme+et+H%C3%B4tellerie+d%C3%A9butant" }
       ],
       accounting: [
-        { label: "شرح مبادئ المحاسبة المالية والقيد المزدوج", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9+%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9+%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D8%A9+%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9" },
-        { label: "الفرق بين الخصم التجاري والخصم النقدي", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%AE%D8%B5%D9%85+%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A+%D9%88%D8%A7%D9%84%D9%86%D9%82%D8%AF%D9%8A" }
+        { label: "شرح مبادئ المحاسبة المالية والقيد المزدوج", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9+%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9+%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D8%A9+%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9" }
       ],
       biz_mgmt: [
         { label: "شرح مقدمة إدارة الأعمال (التخطيط والتنظيم والرقابة)", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D9%85%D9%82%D8%AF%D9%85%D8%A9+%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84" }
@@ -719,6 +888,10 @@
     };
 
     const BANK = {
+      expanded_100_guide: {
+        name: "بنك الـ 100 سؤال الشامل",
+        questions: EXPANDED_100_QUESTIONS
+      },
       quality_mgmt: {
         name: "إدارة الجودة",
         questions: build60DistinctQuestions("إدارة الجودة", [
@@ -733,15 +906,8 @@
           { q: "ماذا تمثل دورة PDCA؟", a: "خطط، نفذ، راجع، صحح للتحسين المستمر" },
           { q: "ما خاصية التلاشي (Perishability) في الخدمات الفندقية؟", a: "عدم إمكانية تخزين الخدمة غير المباعة كغرفة فندقية فارغة" },
           { q: "ما خاصية التزامنية (Inseparability)؟", a: "إنتاج الخدمة واستهلاكها في الوقت نفسه بمشاركة العميل" },
-          { q: "ما فجوة الاتصالات في نموذج SERVQUAL؟", a: "الفرق بين ما تعد به المؤسسة في الإعلانات وما تقدمه فعلاً" },
-          { q: "ما العنصر الأهم في مزيج الخدمات 7Ps؟", a: "الأفراد (People) والتمكين والتدريب المستمر" },
-          { q: "ما هدف نظام HACCP في المطاعم والفنادق؟", a: "ضمان سلامة الغذاء عبر تحديد نقاط التحكم الحرجة ومنع المخاطر" },
-          { q: "ما نطاق منطقة الخطر الحرارية في HACCP؟", a: "نطاق درجات الحرارة بين 5°C و60°C" },
-          { q: "ماذا يوضح مخطط باريتو (Pareto Chart)؟", a: "ترتيب الأسباب الأكثر تأثيراً وفق قاعدة 80/20" },
-          { q: "ما دور مخطط عظمة السمكة (Ishikawa)؟", a: "تصنيف الأسباب الجذرية للمشكلة حسب الأشخاص والعمليات والمعدات" },
-          { q: "ما وظيفة تحليل PESTEL؟", a: "تحليل البيئة الخارجية العامة (سياسي، اقتصادي، اجتماعي، تقني، بيئي، قانوني)" },
-          { q: "ما المقصود بالتسعير الديناميكي (Yield Management)؟", a: "تعديل الأسعار بمرونة وفق العرض والطلب لتعظيم الإيرادات" },
-          { q: "ما الفارق بين التفتيش وTQM؟", a: "التفتيش يكتشف العيوب بعد الإنتاج بينما TQM وقائية ومستمرة" }
+          { q: "ما نظام HACCP ونطاق منطقة الخطر؟", a: "سلامة الغذاء ومنطقة الخطر بين 5°C و60°C" },
+          { q: "ما نسبة الخلو من الأخطاء في Six Sigma؟", a: "99.99966%" }
         ], true)
       },
       statistics: {
@@ -751,21 +917,18 @@
           { q: "لماذا يُفضل الوسيط أحياناً على الوسط الحسابي؟", a: "لأنه مقياس نزعة مركزية لا يتأثر بالقيم المتطرفة" },
           { q: "ما تعريف المنوال؟", a: "القيمة الأكثر تكراراً في مجموعة البيانات" },
           { q: "ما معدل الإشغال إذا كان 150 غرفة مشغولة من 200؟", a: "75%" },
-          { q: "ما العلاقة بين الانحراف المعياري والتباين؟", a: "الانحراف المعياري هو الجذر التربيعي الموجب للتباين" },
-          { q: "كيف يُحسب المدى؟", a: "أكبر قيمة ناقص أصغر قيمة" },
-          { q: "ما نوع بيانات عدد الغرف الفندقية؟", a: "بيانات كمية متقطعة لا تقبل الكسور" },
-          { q: "ما نوع بيانات متوسط إنفاق السائح؟", a: "بيانات كمية متصلة ضمن مدى معين" }
+          { q: "ما الطلب الكامن؟", a: "الراغبون في السفر ولكن غير القادرين لقيود مالية أو وقتية" },
+          { q: "ما قانون متوسط الإقامة؟", a: "الليالي السياحية ÷ عدد الزائرين الوافدين" }
         ], true)
       },
       pr_ads: {
         name: "الإعلان والعلاقات العامة",
         questions: build60DistinctQuestions("الإعلان والعلاقات العامة", [
           { q: "بماذا تتميز الدعاية مقارنة بالإعلان؟", a: "اتصال غالباً غير مدفوع ومحدود التحكم" },
-          { q: "ما وظيفة الإعلان الإعلامي؟", a: "تعريف الجمهور بمنتج جديد في مرحلة التقديم" },
-          { q: "ماذا يمثل حرف D في نموذج AIDA؟", a: "خلق الرغبة في امتلاك المنتج أو التجربة" },
-          { q: "لماذا تتفوق العلاقات العامة في المصداقية؟", a: "لأنها تبني سمعة طويلة المدى عبر طرف ثالث أو محتوى تحريري" },
-          { q: "من هو الجمهور الداخلي في العلاقات العامة؟", a: "الموظفون والعاملون داخل المنظمة" },
-          { q: "ما أولوية إدارة الأزمات الإعلامية؟", a: "التصدي للشائعات وحماية السمعة بشفافية وسرعة" }
+          { q: "ما هي Press Trips؟", a: "زيارات تعريفية للصحفيين والمؤثرين لتجربة الوجهة" },
+          { q: "ما التشويش الدلالي؟", a: "استخدام كلمات أو مصطلحات لا يفهمها الجمهور" },
+          { q: "ما حملة Hilton CleanStay؟", a: "حملة إدارة أزمة كوفيد-19 لسلسلة فنادق هيلتون" },
+          { q: "ما المكون الأخلاقي في الوعي الثقافي؟", a: "عدم استغلال الثقافة المحلية لأغراض مبتذلة" }
         ], true)
       },
       tourism_english: {
@@ -776,7 +939,7 @@
           { q: "What is the role of lifeguards?", a: "Ensure safety during water activities" },
           { q: "What is a pilgrimage?", a: "A journey to a sacred place for religious reasons" },
           { q: "What are shrines?", a: "Sacred monuments and holy sites" },
-          { q: "What are thermal baths?", a: "Warm mineral water springs for relaxation" }
+          { q: "What does rejuvenated mean?", a: "Restored to feeling fresh, energetic, and young again" }
         ], false)
       },
       tourism_french: {
@@ -786,19 +949,17 @@
           { q: "Quelle est la forme de être avec nous ?", a: "sommes" },
           { q: "Que signifie le passeport ?", a: "جواز السفر" },
           { q: "Que signifie la pension complète ?", a: "إقامة كاملة (FB)" },
-          { q: "Quelle est la forme de avoir avec vous ?", a: "avez" },
-          { q: "Où se trouve la vallée des rois ?", a: "وادي الملوك بالأقصر" }
+          { q: "Quelle est la forme de avoir avec vous ?", a: "avez" }
         ], false)
       },
       accounting: {
         name: "المحاسبة المالية",
         questions: build60DistinctQuestions("المحاسبة المالية", [
-          { q: "ما طبيعة حساب الدائنون؟", a: "حساب ذو طبيعة دائنة ضمن الالتزامات المتداولة" },
-          { q: "ما مبدأ التكلفة التاريخية؟", a: "تسجيل الأصل بقيمته الفعلية وقت الشراء" },
+          { q: "ما المعادلة المحاسبية الأساسية؟", a: "Assets = Liabilities + Owner's Equity" },
+          { q: "ما قائمة الإيرادات والمصروفات؟", a: "Income Statement" },
+          { q: "ما أمثلة الأصول غير الملموسة؟", a: "Trademarks, goodwill, and copyrights" },
           { q: "احسب حقوق الملكية إذا كانت الأصول 500 والالتزامات 200 (بالألف).", a: "300,000 جنيه" },
-          { q: "كيف يُعالج الخصم التجاري محاسبياً؟", a: "يُخصم من الفاتورة ولا يُسجل في الدفاتر" },
-          { q: "أين يُدرج المصروف المقدم؟", a: "ضمن الأصول المتداولة" },
-          { q: "ما المقصود بفرض الوحدة المحاسبية؟", a: "استقلال شخصية المنشأة عن ملاكها" }
+          { q: "ما عملية الترحيل (Posting)؟", a: "نقل المعلومات من دفتر اليومية إلى دفتر الأستاذ" }
         ], true)
       },
       biz_mgmt: {
@@ -807,20 +968,18 @@
           { q: "ما تعريف الكفاءة الإدارية؟", a: "أداء الأشياء بطريقة صحيحة وبأقل تكلفة" },
           { q: "أي مهارة تحتاجها الإدارة العليا أكثر؟", a: "المهارات الفكرية والتخطيط الاستراتيجي" },
           { q: "ما الوظيفة الإدارية الأولى؟", a: "التخطيط الذي يسبق باقي الوظائف" },
-          { q: "ما مبدأ وحدة الأمر؟", a: "تلقّي الموظف أوامره من رئيس مباشر واحد" },
-          { q: "بماذا تبدأ وظيفة الرقابة؟", a: "بوضع معايير الأداء لقياس الانحرافات" },
-          { q: "ما تعريف الفاعلية؟", a: "تحقيق الأهداف والنتائج المطلوبة" }
+          { q: "ما المهارات التي أضافها جريفين؟", a: "التشخيصية والتحليلية" },
+          { q: "ما هدف الإدارة المالية الأساسي؟", a: "تعظيم ثروة المالكين والمساهمين" }
         ], true)
       },
       organizations: {
         name: "الأجهزة والمنظمات السياحية",
         questions: build60DistinctQuestions("الأجهزة والمنظمات السياحية", [
-          { q: "أين يقع المقر الرئيسي لـ UNWTO؟", a: "مدريد، إسبانيا" },
-          { q: "ما المنظمة المسؤولة عن سلامة وأمن الطيران المدني؟", a: "منظمة ICAO" },
-          { q: "ما الطبيعة القانونية لمنظمة IATA؟", a: "منظمة دولية غير حكومية" },
-          { q: "أين يقع مقر ATO؟", a: "جدة، المملكة العربية السعودية" },
-          { q: "ما الهيئة المسؤولة عن الترويج السياحي لمصر بالخارج؟", a: "الهيئة المصرية العامة للتنشيط السياحي (ETA)" },
-          { q: "ما المنظمة المسؤولة عن قائمة التراث العالمي؟", a: "منظمة UNESCO" }
+          { q: "ما أول شكل من أشكال التنظيم الدولي؟", a: "عصبة الأمم" },
+          { q: "ما عدد أعضاء مجلس الأمن؟", a: "15 عضواً" },
+          { q: "ما البعثة الدبلوماسية في العاصمة؟", a: "السفارة" },
+          { q: "ما عدد أعضاء المجلس الاقتصادي والاجتماعي؟", a: "54 عضواً" },
+          { q: "متى تأسست الأمم المتحدة؟", a: "عام 1945" }
         ], true)
       }
     };
@@ -839,12 +998,12 @@
     const readerModal = document.getElementById("readerModal");
 
     let completedSubjects = new Set(JSON.parse(localStorage.getItem("kma27_y2_completed") || "[]"));
-    let currentExamKey = "quality_mgmt";
+    let currentExamKey = "expanded_100_guide";
     let activeQuestionType = "all";
     let userAnswers = {};
     let essayAnswers = {};
     let essayChecked = {};
-    let activeReaderId = "quality_mgmt";
+    let activeReaderId = "expanded_100_guide";
     let activeReaderSection = "full";
     let answersHidden = false;
 
@@ -901,23 +1060,13 @@
       try {
         const res = await fetch(url, { signal: controller.signal });
         clearTimeout(timer);
-        if (res.status === 401 || res.status === 403) {
-          return { ok: false, message: "تعذر التحقق من الكود: صلاحيات Firebase مقيدة." };
-        }
-        if (!res.ok) {
-          return { ok: false, message: "تعذر الاتصال بخادم الأكواد حالياً. تحقق من الإنترنت وأعد المحاولة." };
-        }
+        if (res.status === 401 || res.status === 403) return { ok: false, message: "تعذر التحقق من الكود: صلاحيات Firebase مقيدة." };
+        if (!res.ok) return { ok: false, message: "تعذر الاتصال بخادم الأكواد حالياً. تحقق من الإنترنت وأعد المحاولة." };
         const data = await res.json();
         if (data && typeof data === "object") {
-          if (data.disabled === true || data.active === false) {
-            return { ok: false, message: "هذا الكود موقوف أو ملغي." };
-          }
-          if (data.expiresAt && Date.now() > Date.parse(data.expiresAt)) {
-            return { ok: false, message: "انتهت صلاحية هذا الكود." };
-          }
-          if (data.used === true && data.deviceId && data.deviceId !== devId) {
-            return { ok: false, message: "هذا الكود مربوط بجهاز آخر ولا يمكن تشغيله على جهازك." };
-          }
+          if (data.disabled === true || data.active === false) return { ok: false, message: "هذا الكود موقوف أو ملغي." };
+          if (data.expiresAt && Date.now() > Date.parse(data.expiresAt)) return { ok: false, message: "انتهت صلاحية هذا الكود." };
+          if (data.used === true && data.deviceId && data.deviceId !== devId) return { ok: false, message: "هذا الكود مربوط بجهاز آخر ولا يمكن تشغيله على جهازك." };
         }
         if (!data || !data.deviceId) {
           const patchRes = await fetch(url, {
@@ -925,9 +1074,7 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ used: true, deviceId: devId, activatedAt: new Date().toISOString() })
           });
-          if (!patchRes.ok) {
-            return { ok: false, message: "تعذر ربط الكود بجهازك. حاول مرة أخرى." };
-          }
+          if (!patchRes.ok) return { ok: false, message: "تعذر ربط الكود بجهازك. حاول مرة أخرى." };
         }
         return { ok: true };
       } catch (_) {
@@ -1027,7 +1174,7 @@
       const dirAttr = isForeign ? ' dir="ltr"' : "";
       const heading = isForeign ? `Questions Bank (${subj.questions.length})` : `بنك الأسئلة (${subj.questions.length})`;
       return `<h4${isForeign ? ' dir="ltr" class="ltr-text"' : ""}>${heading}</h4>` + subj.questions.map((q, i) => {
-        const ans = q.type === "essay" ? q.modelAnswer : q.options[q.answer];
+        const ans = q.type === "essay" ? q.modelAnswer : (q.explanation || q.options[q.answer]);
         return `<div class="flash-card"${dirAttr}><strong>${i + 1}. ${q.q}</strong><div class="answer-chip">${ans}</div></div>`;
       }).join("");
     }
@@ -1108,7 +1255,6 @@
     document.getElementById("readerDownloadLink").addEventListener("click", () => downloadOrPrintPdf(activeReaderId));
     document.getElementById("readerStartExamBtn").addEventListener("click", () => { readerModal.classList.add("hidden"); startExam(activeReaderId); });
 
-    // نافذة يوتيوب
     const ytModal = document.getElementById("ytModal");
     const ytModalTitle = document.getElementById("ytModalTitle");
     const ytModalList = document.getElementById("ytModalList");
@@ -1132,7 +1278,6 @@
     ytModal.addEventListener("click", (e) => { if (e.target === ytModal) ytModal.classList.add("hidden"); });
     document.getElementById("readerYouTubeBtn").addEventListener("click", () => openYouTubeVideos(activeReaderId));
 
-    // نافذة شرح المنصة
     const platformGuideModal = document.getElementById("platformGuideModal");
     document.getElementById("explainPlatformBtn")?.addEventListener("click", () => platformGuideModal?.classList.remove("hidden"));
     document.getElementById("closeGuideModalBtn")?.addEventListener("click", () => platformGuideModal?.classList.add("hidden"));
@@ -1186,19 +1331,18 @@
     }
 
     function renderExamQuestions() {
-      const subj = BANK[currentExamKey] || BANK.quality_mgmt;
+      const subj = BANK[currentExamKey] || BANK.expanded_100_guide;
       const isForeign = FOREIGN_SUBJECTS.has(currentExamKey);
       const mistakesCount = loadMistakes(currentExamKey).size;
       document.getElementById("examSubjectTitle").textContent = `امتحان ${subj.name}`;
       document.getElementById("examMetaSubtitle").textContent = activeQuestionType === "mistakes"
-        ? `وضع مراجعة الأخطاء: ${getFilteredQuestions().length} سؤالاً خاطئاً محفوظاً لهذه المادة.`
+        ? `وضع مراجعة الأخطاء: ${getFilteredQuestions().length} سؤالاً خاطئاً محفوظاً.`
         : `${subj.questions.length} سؤالاً متنوعاً بدون تكرار مع تصحيح فوري وزر «تم» للمقالي.${mistakesCount ? ` (أخطاء محفوظة: ${mistakesCount})` : ""}`;
       const list = getFilteredQuestions();
 
       if (!list.length) {
         questionsContainer.innerHTML = `<div class="bg-[#120609] border border-emerald-500/30 rounded-2xl p-6 text-center space-y-2">
-          <p class="text-emerald-300 font-black text-base">${activeQuestionType === "mistakes" ? "مفيش أخطاء محفوظة في المادة دي حالياً ✓" : "لا توجد أسئلة مطابقة للفلتر."}</p>
-          <p class="text-xs text-red-200/70">${activeQuestionType === "mistakes" ? "أي سؤال تغلط فيه أثناء الامتحان هيتسجل هنا تلقائياً للمراجعة." : "جرّب تغيير نوع الأسئلة من القائمة."}</p>
+          <p class="text-emerald-300 font-black text-base">${activeQuestionType === "mistakes" ? "مفيش أخطاء محفوظة هنا حالياً ✓" : "لا توجد أسئلة مطابقة للفلتر."}</p>
         </div>`;
         resultBox.classList.add("hidden");
         updateProgress();
@@ -1208,7 +1352,7 @@
       questionsContainer.innerHTML = list.map((q, i) => {
         const typeLabel = q.type === "mcq" ? "اختيار من متعدد" : q.type === "tf" ? "صح وخطأ" : "مقالي";
         const promptDir = isForeign ? 'dir="ltr" class="question-prompt ltr-prompt text-sm sm:text-base"' : 'class="question-prompt text-sm sm:text-base"';
-        const correctText = q.type === "essay" ? q.modelAnswer : q.options[q.answer];
+        const correctText = q.type === "essay" ? q.modelAnswer : (q.explanation || q.options[q.answer]);
         let body = "";
         let feedbackHtml = "";
         if (q.type === "essay") {
@@ -1302,7 +1446,7 @@
     };
 
     window.startExam = function(key) {
-      currentExamKey = BANK[key] ? key : "quality_mgmt";
+      currentExamKey = BANK[key] ? key : "expanded_100_guide";
       activeQuestionType = "all"; questionTypeFilter.value = "all";
       switchTab("exams"); renderSubjectOptions();
     };
