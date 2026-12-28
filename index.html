@@ -127,6 +127,46 @@
       color: #ffffff;
       border-color: transparent;
     }
+    .flash-card {
+      background: rgba(28, 10, 15, 0.92);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin: 8px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      unicode-bidi: isolate;
+      overflow-wrap: anywhere;
+    }
+    .flash-card strong {
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.14);
+      border-right: 4px solid #eab308;
+      padding: 7px 11px;
+      border-radius: 8px;
+      display: block;
+      font-size: 0.88rem;
+    }
+    .flash-card[dir="ltr"] strong {
+      direction: ltr;
+      text-align: left;
+      border-right: none;
+      border-left: 3px solid #38bdf8;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .answer-chip {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
     .compare-box {
       border: 1px solid rgba(248, 113, 113, 0.32);
       background: rgba(28, 10, 15, 0.88);
@@ -149,24 +189,22 @@
       border-color: transparent !important;
     }
     body.remote-reading-mode #topBar .max-w-6xl,
-    body.remote-reading-mode main {
-      max-width: 100% !important;
-    }
-    body.remote-reading-mode #examsTab .glass {
-      max-width: 100% !important;
-      padding: 20px !important;
-    }
+    body.remote-reading-mode main { max-width: 100% !important; }
+    body.remote-reading-mode #examsTab .glass { max-width: 100% !important; padding: 20px !important; }
     body.remote-reading-mode #questionsContainer .question-prompt,
     body.remote-reading-mode #questionsContainer .option-label,
     body.remote-reading-mode #questionsContainer textarea {
       font-size: 1.25rem !important;
       line-height: 2.05 !important;
     }
-    .ltr-text {
-      direction: ltr;
-      text-align: left;
-      unicode-bidi: isolate;
+    body.remote-reading-mode .reader-content,
+    body.remote-reading-mode .reader-content ul,
+    body.remote-reading-mode .reader-content td,
+    body.remote-reading-mode .reader-content th {
+      font-size: 1.15rem !important;
+      line-height: 2 !important;
     }
+    .ltr-text { direction: ltr; text-align: left; unicode-bidi: isolate; }
     .question-prompt {
       display: block;
       padding: 12px 16px;
@@ -247,6 +285,7 @@
     </defs>
   </svg>
 
+  <!-- الشريط العلوي -->
   <header id="topBar" class="hidden sticky top-0 z-30 glass border-b border-red-500/35">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
       <div class="flex items-center gap-3">
@@ -259,6 +298,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
+        <button id="explainPlatformBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 transition cursor-pointer">📖 شرح المنصة</button>
         <button id="remoteReadBtn" type="button" aria-pressed="false" class="remote-read-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-red-600/20 hover:bg-red-500/25 text-red-200 border border-red-400/40 transition cursor-pointer">تفعيل القراءة عن بُعد</button>
         <button id="logoutBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-red-600/25 hover:text-red-200 text-red-100 border border-red-900/50 transition cursor-pointer">خروج</button>
       </div>
@@ -266,6 +306,7 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-6 sm:py-10 min-h-[calc(100vh-76px)] flex flex-col justify-center">
+    <!-- شاشة تسجيل الدخول -->
     <section id="loginScreen" class="w-full max-w-lg mx-auto fade-in">
       <div class="glass rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/70">
         <div class="flex flex-col items-center text-center mb-6">
@@ -274,7 +315,7 @@
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-600/20 text-red-200 border border-red-400/40 mb-3">King Marriott Academy • Second Year</span>
           <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">بوابة ملخصات وامتحانات الكينج</h1>
-          <p class="text-red-100/80 text-sm leading-relaxed">دفعة <span class="text-red-300 font-bold">سنة تانية</span> — <span class="text-red-300 font-bold">8 مواد</span> كاملة مع <span class="text-red-300 font-bold">60 سؤالاً متنوعاً</span> لكل مادة بدون تكرار.</p>
+          <p class="text-red-100/80 text-sm leading-relaxed">دفعة <span class="text-red-300 font-bold">سنة تانية</span> — <span class="text-red-300 font-bold">8 مواد</span> كاملة مع <span class="text-red-300 font-bold">60 سؤالاً متنوعاً</span> لكل مادة بدون تكرار + فيديوهات شرح.</p>
         </div>
         <form id="loginForm" class="space-y-4">
           <div>
@@ -283,6 +324,7 @@
           </div>
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <button type="button" id="fillDemoCodeBtn" class="text-xs font-bold text-red-300 hover:underline cursor-pointer">تعبئة كود تجريبي (KMA27-A2B3C4)</button>
+            <span class="text-[11px] text-red-200/60">يتطلب اتصال بالإنترنت للتحقق</span>
           </div>
           <button id="loginSubmitBtn" type="submit" class="w-full py-3.5 px-6 rounded-2xl crimson-gradient text-white font-black text-base shadow-lg shadow-red-900/35 hover:brightness-110 active:scale-[0.99] transition cursor-pointer">تفعيل الكود ودخول المنصة</button>
         </form>
@@ -298,6 +340,7 @@
       <div class="mt-5 flex items-center justify-center px-2 text-xs text-red-200/60"><span>إعداد: moaz el zoz • King Marriott Academy — Second Year</span></div>
     </section>
 
+    <!-- التطبيق الرئيسي -->
     <section id="mainApp" class="hidden w-full fade-in">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-red-500/25">
         <div class="flex flex-wrap gap-2">
@@ -307,6 +350,7 @@
         <div class="glass rounded-2xl px-4 py-2 text-xs font-bold text-red-100">الامتحانات المنجزة: <span id="completedCount" class="text-red-300 font-black">0 / 8</span></div>
       </div>
 
+      <!-- تبويب الملخصات -->
       <div id="pdfsTab" class="fade-in">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -318,6 +362,7 @@
         <div id="pdfCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
+      <!-- تبويب الامتحانات -->
       <div id="examsTab" class="hidden fade-in">
         <div class="glass rounded-3xl p-5 sm:p-7 max-w-4xl mx-auto">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-red-500/25">
@@ -334,6 +379,7 @@
                 <option value="mcq">اختيارات فقط</option>
                 <option value="tf">صح وخطأ فقط</option>
                 <option value="essay">مقالي فقط</option>
+                <option value="mistakes">مراجعة الأخطاء فقط</option>
               </select>
               <select id="subjectSelect" class="px-4 py-2.5 rounded-xl bg-[#120609] border border-red-500/45 text-red-100 text-sm font-bold"></select>
             </div>
@@ -366,6 +412,7 @@
     </section>
   </main>
 
+  <!-- نافذة قراءة الملخص -->
   <div id="readerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="glass w-full max-w-3xl rounded-3xl p-5 sm:p-7 shadow-2xl border border-red-500/45 max-h-[90vh] flex flex-col">
       <div class="flex items-start justify-between gap-3 pb-4 border-b border-red-500/25">
@@ -384,12 +431,62 @@
           <button type="button" data-sec="rules" class="pill-nav-btn">قواعد وحفظ</button>
           <button type="button" data-sec="tables" class="pill-nav-btn">جداول المقارنة</button>
           <button type="button" data-sec="traps" class="pill-nav-btn">فخاخ الامتحان</button>
+          <button type="button" data-sec="bank" class="pill-nav-btn">بنك الأسئلة</button>
         </div>
-        <button type="button" id="readerDownloadLink" class="px-4 py-2 rounded-xl bg-[#120609] hover:bg-red-950 text-red-200 text-xs sm:text-sm font-bold border border-red-500/35 cursor-pointer">طباعة / PDF</button>
+        <button type="button" id="toggleAnswersBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-extrabold border border-emerald-400/35 cursor-pointer shrink-0">إخفاء / إظهار الإجابات</button>
       </div>
       <div class="pt-3 mt-2 border-t border-red-900/50 flex flex-wrap items-center justify-between gap-2">
-        <input id="readerSearchInput" type="text" placeholder="ابحث داخل الملخص..." class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl bg-[#120609] border border-red-500/35 text-red-100 text-xs sm:text-sm" />
-        <button id="readerStartExamBtn" class="px-5 py-2.5 rounded-xl crimson-gradient text-white text-xs sm:text-sm font-black cursor-pointer">ابدأ امتحان هذه المادة (60 سؤال) ←</button>
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[200px]">
+          <input id="readerSearchInput" type="text" placeholder="ابحث داخل الملخص..." class="flex-1 min-w-[140px] px-3.5 py-2 rounded-xl bg-[#120609] border border-red-500/35 text-red-100 text-xs sm:text-sm" />
+          <button type="button" id="readerDownloadLink" class="px-3.5 py-2 rounded-xl bg-[#120609] hover:bg-red-950 text-red-200 text-xs sm:text-sm font-bold border border-red-500/35 cursor-pointer">طباعة / PDF</button>
+          <button type="button" onclick="downloadAllPdfsPrint()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-extrabold border border-emerald-400/35 cursor-pointer">PDF الكل</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="readerYouTubeBtn" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 text-xs sm:text-sm font-extrabold border border-rose-400/35 cursor-pointer">▶ شرح يوتيوب</button>
+          <button id="readerStartExamBtn" class="px-5 py-2.5 rounded-xl crimson-gradient text-white text-xs sm:text-sm font-black cursor-pointer">ابدأ الامتحان ←</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة فيديوهات الشرح على يوتيوب -->
+  <div id="ytModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass w-full max-w-xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-red-400/40">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-red-500/25">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 mb-1">YouTube</span>
+          <h3 id="ytModalTitle" class="text-lg sm:text-xl font-black text-red-200">فيديوهات الشرح</h3>
+        </div>
+        <button type="button" id="closeYtModalBtn" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-900 text-red-200 font-bold text-xl cursor-pointer shrink-0">×</button>
+      </div>
+      <div id="ytModalList" class="py-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- نافذة شرح المنصة -->
+  <div id="platformGuideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass w-full max-w-2xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-emerald-400/40 max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-emerald-500/25">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 mb-1">دليل الاستخدام</span>
+          <h3 class="text-lg sm:text-xl font-black text-emerald-200">شرح بوابة الكينج — الفرقة الثانية (KMA)</h3>
+        </div>
+        <button type="button" id="closeGuideModalBtn" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-900 text-emerald-200 font-bold text-xl cursor-pointer shrink-0">×</button>
+      </div>
+      <div class="my-4 p-4 rounded-2xl bg-[#120609]/90 border border-red-900/50 overflow-y-auto flex-1 space-y-3 text-xs sm:text-sm leading-relaxed text-red-100">
+        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-100 font-bold">
+          أهلاً بيك في بوابة الكينج (الفرقة الثانية). المنصة مقسمة لجزئين رئيسيين عشان تذاكر وتراجع بسرعة:
+        </div>
+        <ul class="list-disc pr-5 space-y-2">
+          <li><strong class="text-red-300">ملخصات PDF (8 مواد):</strong> كل مادة فيها ملخص منظم + مقارنات مباشرة + فخاخ الامتحان + بنك الأسئلة (بطاقات) مع زر إخفاء/إظهار الإجابات وبحث داخلي وطباعة/PDF.</li>
+          <li><strong class="text-red-300">الامتحانات التفاعلية (60 سؤال لكل مادة):</strong> اختيارات، صح وخطأ، ومقالي مع تصحيح فوري، زر «الإجابة» لكل سؤال، حفظ التقدم، وتسجيل الأخطاء تلقائياً لوضع «مراجعة الأخطاء فقط».</li>
+          <li><strong class="text-sky-300">القراءة عن بُعد:</strong> تكبير الخط وتوسيع المساحة لراحة العين أثناء المذاكرة.</li>
+          <li><strong class="text-rose-300">شرح يوتيوب:</strong> روابط شرح ومراجعة مباشرة لكل مادة من داخل الكارت أو نافذة القراءة.</li>
+        </ul>
+      </div>
+      <div class="pt-3 border-t border-red-900/50 flex items-center justify-end gap-2">
+        <button type="button" id="guideGoPdfsBtn" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-red-950 text-red-200 text-xs sm:text-sm font-bold cursor-pointer">الذهاب للملخصات</button>
+        <button type="button" id="guideGoExamsBtn" class="px-5 py-2.5 rounded-xl crimson-gradient text-white text-xs sm:text-sm font-black cursor-pointer">الذهاب للامتحانات</button>
       </div>
     </div>
   </div>
@@ -432,28 +529,18 @@
       const questions = [];
       const tfOpts = isArabic ? ["صح", "خطأ"] : ["True", "False"];
 
-      // 20 distinct MCQ questions
       for (let i = 0; i < 20; i++) {
         const it = pool[i % pool.length];
-        const distractors = pool
-          .filter((_, idx) => idx !== (i % pool.length))
-          .map(x => x.a);
+        const distractors = pool.filter((_, idx) => idx !== (i % pool.length)).map(x => x.a);
         const o1 = distractors[i % Math.max(distractors.length, 1)] || (isArabic ? "بديل غير دقيق" : "Incorrect option");
         const o2 = distractors[(i + 1) % Math.max(distractors.length, 1)] || (isArabic ? "معيار غير مرتبط" : "Unrelated criterion");
         const o3 = distractors[(i + 2) % Math.max(distractors.length, 1)] || (isArabic ? "تفسير مخالف" : "Opposite meaning");
         const opts = [it.a, o1, o2, o3];
         const pos = i % 4;
         [opts[0], opts[pos]] = [opts[pos], opts[0]];
-        questions.push({
-          type: "mcq",
-          q: it.q,
-          options: opts,
-          answer: pos,
-          explanation: it.a
-        });
+        questions.push({ type: "mcq", q: it.q, options: opts, answer: pos, explanation: it.a });
       }
 
-      // 20 distinct True/False questions (using shifted items so wording is not duplicated)
       for (let i = 0; i < 20; i++) {
         const it = pool[(i + 3) % pool.length];
         const isTrue = i % 2 === 0;
@@ -461,27 +548,15 @@
         const qText = isTrue
           ? (isArabic ? `عبارة صحيحة أم خاطئة: ${it.q} الإجابة هي (${it.a}).` : `True or False: ${it.q} Answer: (${it.a}).`)
           : (isArabic ? `عبارة صحيحة أم خاطئة: ${it.q} الإجابة هي (${wrong}).` : `True or False: ${it.q} Answer: (${wrong}).`);
-        questions.push({
-          type: "tf",
-          q: qText,
-          options: tfOpts,
-          answer: isTrue ? 0 : 1,
-          explanation: it.a
-        });
+        questions.push({ type: "tf", q: qText, options: tfOpts, answer: isTrue ? 0 : 1, explanation: it.a });
       }
 
-      // 20 distinct Essay questions
       for (let i = 0; i < 20; i++) {
         const it = pool[(i + 5) % pool.length];
         const qText = it.essay || (isArabic
           ? `وضّح باختصار في ${subjectName}: ${it.q}`
           : `Briefly explain in ${subjectName}: ${it.q}`);
-        questions.push({
-          type: "essay",
-          q: qText,
-          modelAnswer: it.a,
-          explanation: it.a
-        });
+        questions.push({ type: "essay", q: qText, modelAnswer: it.a, explanation: it.a });
       }
 
       return questions;
@@ -613,6 +688,36 @@
       }
     ];
 
+    const YOUTUBE_VIDEOS = {
+      quality_mgmt: [
+        { label: "شرح إدارة الجودة الشاملة (TQM) في السياحة والفنادق", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D8%A9+%D9%81%D9%8A+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9+%D9%88%D8%A7%D9%84%D8%B6%D9%8A%D8%A7%D9%81%D8%A9" },
+        { label: "شرح نموذج SERVQUAL و HACCP و ISO 9001", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+SERVQUAL+HACCP+ISO+9001+%D8%B9%D8%B1%D8%A8%D9%8A" }
+      ],
+      statistics: [
+        { label: "شرح الإحصاء السياحي (الوسط والوسيط والمنوال)", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A+%D8%A7%D9%84%D9%88%D8%B3%D8%B7+%D9%88%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7+%D9%88%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%A7%D9%84" },
+        { label: "شرح المدى والتباين والانحراف المعياري", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%AA%D8%A8%D8%A7%D9%8A%D9%86+%D9%88%D8%A7%D9%84%D8%A7%D9%86%D8%AD%D8%B1%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D8%A7%D8%B1%D9%8A" }
+      ],
+      pr_ads: [
+        { label: "شرح الإعلان والعلاقات العامة ونموذج AIDA", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86+%D9%88%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9+AIDA" }
+      ],
+      tourism_english: [
+        { label: "English for Tourism: Leisure & Religious Tourism", url: "https://www.youtube.com/results?search_query=English+for+Tourism+Leisure+Religious+Tourism" }
+      ],
+      tourism_french: [
+        { label: "Français du Tourisme & Hôtellerie", url: "https://www.youtube.com/results?search_query=Fran%C3%A7ais+du+Tourisme+et+H%C3%B4tellerie+d%C3%A9butant" }
+      ],
+      accounting: [
+        { label: "شرح مبادئ المحاسبة المالية والقيد المزدوج", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9+%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9+%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D8%A9+%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9" },
+        { label: "الفرق بين الخصم التجاري والخصم النقدي", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%AE%D8%B5%D9%85+%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A+%D9%88%D8%A7%D9%84%D9%86%D9%82%D8%AF%D9%8A" }
+      ],
+      biz_mgmt: [
+        { label: "شرح مقدمة إدارة الأعمال (التخطيط والتنظيم والرقابة)", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D9%85%D9%82%D8%AF%D9%85%D8%A9+%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84" }
+      ],
+      organizations: [
+        { label: "شرح الأجهزة والمنظمات السياحية الدولية والمصرية", url: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9+%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%85%D8%A7%D8%AA+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9+UNWTO+IATA+ICAO" }
+      ]
+    };
+
     const BANK = {
       quality_mgmt: {
         name: "إدارة الجودة",
@@ -741,6 +846,35 @@
     let essayChecked = {};
     let activeReaderId = "quality_mgmt";
     let activeReaderSection = "full";
+    let answersHidden = false;
+
+    function getProgressKey(key) { return `kma27_y2_prog_${key}`; }
+    function getMistakesKey(key) { return `kma27_y2_mistakes_${key}`; }
+
+    function loadMistakes(key) {
+      try {
+        const arr = JSON.parse(localStorage.getItem(getMistakesKey(key)) || "[]");
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) { return new Set(); }
+    }
+    function saveMistakes(key, setObj) {
+      localStorage.setItem(getMistakesKey(key), JSON.stringify(Array.from(setObj)));
+    }
+    function recordMistake(key, qIdx) {
+      const s = loadMistakes(key); s.add(qIdx); saveMistakes(key, s);
+    }
+    function clearMistake(key, qIdx) {
+      const s = loadMistakes(key); if (s.delete(qIdx)) saveMistakes(key, s);
+    }
+
+    function saveExamProgress(showNotice = true) {
+      localStorage.setItem(getProgressKey(currentExamKey), JSON.stringify({ userAnswers, essayAnswers, essayChecked }));
+      if (showNotice) {
+        const el = document.getElementById("saveStatusText");
+        el.textContent = "تم حفظ تقدمك بنجاح على هذا الجهاز.";
+        el.className = "text-xs text-emerald-300 font-bold";
+      }
+    }
 
     function showAuthMsg(text, isError = true) {
       authMessage.textContent = text;
@@ -762,21 +896,43 @@
       if (!KMA27_CODES_SET.has(code)) return { ok: false, message: "هذا الكود غير مدرج ضمن قائمة الأكواد." };
       const devId = getDeviceId();
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 2500);
+      const timer = setTimeout(() => controller.abort(), 3500);
+      const url = `${RTDB_URL}/kma27_codes/${encodeURIComponent(code)}.json`;
       try {
-        const url = `${RTDB_URL}/kma27_codes/${encodeURIComponent(code)}.json`;
         const res = await fetch(url, { signal: controller.signal });
         clearTimeout(timer);
-        if (!res.ok) throw new Error("offline");
-        const data = await res.json();
-        if (data && data.used === true && data.deviceId && data.deviceId !== devId) {
-          return { ok: false, message: "هذا الكود مربوط بجهاز آخر ولا يمكن تشغيله على جهازك." };
+        if (res.status === 401 || res.status === 403) {
+          return { ok: false, message: "تعذر التحقق من الكود: صلاحيات Firebase مقيدة." };
         }
-        await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ used: true, deviceId: devId, activatedAt: new Date().toISOString() }) });
+        if (!res.ok) {
+          return { ok: false, message: "تعذر الاتصال بخادم الأكواد حالياً. تحقق من الإنترنت وأعد المحاولة." };
+        }
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          if (data.disabled === true || data.active === false) {
+            return { ok: false, message: "هذا الكود موقوف أو ملغي." };
+          }
+          if (data.expiresAt && Date.now() > Date.parse(data.expiresAt)) {
+            return { ok: false, message: "انتهت صلاحية هذا الكود." };
+          }
+          if (data.used === true && data.deviceId && data.deviceId !== devId) {
+            return { ok: false, message: "هذا الكود مربوط بجهاز آخر ولا يمكن تشغيله على جهازك." };
+          }
+        }
+        if (!data || !data.deviceId) {
+          const patchRes = await fetch(url, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ used: true, deviceId: devId, activatedAt: new Date().toISOString() })
+          });
+          if (!patchRes.ok) {
+            return { ok: false, message: "تعذر ربط الكود بجهازك. حاول مرة أخرى." };
+          }
+        }
         return { ok: true };
       } catch (_) {
         clearTimeout(timer);
-        return { ok: true };
+        return { ok: false, message: "فشل التحقق من الكود عبر الإنترنت. حماية الأكواد تتطلب اتصالاً بقاعدة البيانات." };
       }
     }
 
@@ -857,9 +1013,22 @@
                 <button type="button" onclick="downloadOrPrintPdf('${p.id}')" class="py-2 rounded-xl text-center bg-[#120609] hover:bg-red-950 text-red-200 text-xs font-bold border border-red-500/35 transition cursor-pointer">طباعة / PDF</button>
                 <button type="button" onclick="startExam('${p.id}')" class="py-2 rounded-xl bg-red-600/20 hover:bg-red-500/25 text-red-200 text-xs font-bold border border-red-400/35 transition cursor-pointer">امتحان (${qCount} سؤال)</button>
               </div>
+              <button type="button" onclick="openYouTubeVideos('${p.id}')" class="w-full py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 text-xs font-extrabold border border-rose-400/35 transition cursor-pointer">▶ شرح المادة على يوتيوب</button>
             </div>
           </article>
         `;
+      }).join("");
+    }
+
+    function buildBankHtml(itemId) {
+      const subj = BANK[itemId];
+      if (!subj || !Array.isArray(subj.questions) || !subj.questions.length) return "";
+      const isForeign = FOREIGN_SUBJECTS.has(itemId);
+      const dirAttr = isForeign ? ' dir="ltr"' : "";
+      const heading = isForeign ? `Questions Bank (${subj.questions.length})` : `بنك الأسئلة (${subj.questions.length})`;
+      return `<h4${isForeign ? ' dir="ltr" class="ltr-text"' : ""}>${heading}</h4>` + subj.questions.map((q, i) => {
+        const ans = q.type === "essay" ? q.modelAnswer : q.options[q.answer];
+        return `<div class="flash-card"${dirAttr}><strong>${i + 1}. ${q.q}</strong><div class="answer-chip">${ans}</div></div>`;
       }).join("");
     }
 
@@ -870,7 +1039,8 @@
       const cmpHtml = (item.comparisons || []).map(c => `<div class="compare-box${isForeign ? ' ltr-text' : ''}"><div class="text-sm font-black text-red-300 mb-1">${c.pair}</div><div class="text-xs sm:text-sm text-red-100">${c.diff}</div></div>`).join("");
       const secs = item.sections || {};
       if (sec === "compare") return cmpHtml;
-      if (sec === "full") return [statsHtml, cmpHtml, secs.overview || "", secs.rules || "", secs.tables || "", secs.traps || ""].filter(Boolean).join("");
+      if (sec === "bank") return buildBankHtml(item.id);
+      if (sec === "full") return [statsHtml, cmpHtml, secs.overview || "", secs.rules || "", secs.tables || "", secs.traps || "", buildBankHtml(item.id)].filter(Boolean).join("");
       return (sec === "overview" ? statsHtml : "") + (secs[sec] || "");
     }
 
@@ -880,12 +1050,13 @@
       const q = query.trim();
       if (q) { const esc = q.replace(/[-/\\^$*+?.()[\]|]/g, "\\$&"); html = html.replace(new RegExp(`(${esc})(?![^<]*>)`, "gi"), `<mark class="bg-red-500/40 text-white px-0.5 rounded">$1</mark>`); }
       bodyEl.innerHTML = html;
+      bodyEl.querySelectorAll(".answer-chip").forEach(chip => chip.classList.toggle("hidden", answersHidden));
     }
 
     window.openReader = function(id) {
       const item = PDF_SUMMARIES.find(p => p.id === id);
       if (!item) return;
-      activeReaderId = id; activeReaderSection = "full";
+      activeReaderId = id; activeReaderSection = "full"; answersHidden = false;
       document.getElementById("readerSearchInput").value = "";
       document.querySelectorAll("#readerSectionPills .pill-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === "full"));
       document.getElementById("readerBadge").textContent = `ملخص • ${item.pages}`;
@@ -901,6 +1072,12 @@
         const item = PDF_SUMMARIES.find(p => p.id === activeReaderId);
         if (item) renderReaderContent(item, document.getElementById("readerSearchInput").value, activeReaderSection);
       });
+    });
+
+    document.getElementById("toggleAnswersBtn").addEventListener("click", () => {
+      answersHidden = !answersHidden;
+      const item = PDF_SUMMARIES.find(p => p.id === activeReaderId);
+      if (item) renderReaderContent(item, document.getElementById("readerSearchInput").value, activeReaderSection);
     });
 
     document.getElementById("readerSearchInput").addEventListener("input", (e) => {
@@ -931,16 +1108,63 @@
     document.getElementById("readerDownloadLink").addEventListener("click", () => downloadOrPrintPdf(activeReaderId));
     document.getElementById("readerStartExamBtn").addEventListener("click", () => { readerModal.classList.add("hidden"); startExam(activeReaderId); });
 
+    // نافذة يوتيوب
+    const ytModal = document.getElementById("ytModal");
+    const ytModalTitle = document.getElementById("ytModalTitle");
+    const ytModalList = document.getElementById("ytModalList");
+    window.openYouTubeVideos = function(id) {
+      const item = PDF_SUMMARIES.find(p => p.id === id);
+      const vids = YOUTUBE_VIDEOS[id] || [];
+      ytModalTitle.textContent = `شرح ${item ? item.title : id} على يوتيوب`;
+      if (!vids.length) {
+        ytModalList.innerHTML = `<div class="p-4 rounded-2xl bg-[#120609] border border-red-900/50 text-xs sm:text-sm text-red-200 text-center">لا توجد روابط محفوظة لهذه المادة حالياً.</div>`;
+      } else {
+        ytModalList.innerHTML = vids.map((v, i) => `
+          <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#120609] hover:bg-red-950/60 border border-red-500/25 hover:border-red-400/60 transition">
+            <span class="text-xs sm:text-sm font-bold text-red-100">${i + 1}. ${v.label}</span>
+            <span class="px-3 py-1 rounded-xl bg-rose-500/20 text-rose-200 text-xs font-extrabold shrink-0">فتح ▶</span>
+          </a>
+        `).join("");
+      }
+      ytModal.classList.remove("hidden");
+    };
+    document.getElementById("closeYtModalBtn").addEventListener("click", () => ytModal.classList.add("hidden"));
+    ytModal.addEventListener("click", (e) => { if (e.target === ytModal) ytModal.classList.add("hidden"); });
+    document.getElementById("readerYouTubeBtn").addEventListener("click", () => openYouTubeVideos(activeReaderId));
+
+    // نافذة شرح المنصة
+    const platformGuideModal = document.getElementById("platformGuideModal");
+    document.getElementById("explainPlatformBtn")?.addEventListener("click", () => platformGuideModal?.classList.remove("hidden"));
+    document.getElementById("closeGuideModalBtn")?.addEventListener("click", () => platformGuideModal?.classList.add("hidden"));
+    platformGuideModal?.addEventListener("click", (e) => { if (e.target === platformGuideModal) platformGuideModal.classList.add("hidden"); });
+    document.getElementById("guideGoPdfsBtn")?.addEventListener("click", () => { platformGuideModal.classList.add("hidden"); switchTab("pdfs"); });
+    document.getElementById("guideGoExamsBtn")?.addEventListener("click", () => { platformGuideModal.classList.add("hidden"); switchTab("exams"); });
+
+    function loadSavedProgressForSubject(key) {
+      userAnswers = {}; essayAnswers = {}; essayChecked = {};
+      try {
+        const saved = JSON.parse(localStorage.getItem(getProgressKey(key)) || "null");
+        if (saved) {
+          userAnswers = saved.userAnswers || {};
+          essayAnswers = saved.essayAnswers || {};
+          essayChecked = saved.essayChecked || {};
+        }
+      } catch (_) {}
+    }
+
     function renderSubjectOptions() {
       const entries = Object.entries(BANK);
       subjectSelect.innerHTML = entries.map(([k, v]) => `<option value="${k}">${v.name} (${v.questions.length})</option>`).join("");
       subjectSelect.value = currentExamKey;
+      loadSavedProgressForSubject(currentExamKey);
       renderExamQuestions();
     }
 
     function getFilteredQuestions() {
+      const mistakesSet = loadMistakes(currentExamKey);
       const list = (BANK[currentExamKey]?.questions || []).map((q, idx) => ({ ...q, _idx: idx }));
       if (activeQuestionType === "all") return list;
+      if (activeQuestionType === "mistakes") return list.filter(q => mistakesSet.has(q._idx));
       return list.filter(q => q.type === activeQuestionType);
     }
 
@@ -964,13 +1188,27 @@
     function renderExamQuestions() {
       const subj = BANK[currentExamKey] || BANK.quality_mgmt;
       const isForeign = FOREIGN_SUBJECTS.has(currentExamKey);
+      const mistakesCount = loadMistakes(currentExamKey).size;
       document.getElementById("examSubjectTitle").textContent = `امتحان ${subj.name}`;
-      document.getElementById("examMetaSubtitle").textContent = `${subj.questions.length} سؤالاً متنوعاً بدون تكرار مع تصحيح فوري وزر «تم» للمقالي.`;
+      document.getElementById("examMetaSubtitle").textContent = activeQuestionType === "mistakes"
+        ? `وضع مراجعة الأخطاء: ${getFilteredQuestions().length} سؤالاً خاطئاً محفوظاً لهذه المادة.`
+        : `${subj.questions.length} سؤالاً متنوعاً بدون تكرار مع تصحيح فوري وزر «تم» للمقالي.${mistakesCount ? ` (أخطاء محفوظة: ${mistakesCount})` : ""}`;
       const list = getFilteredQuestions();
+
+      if (!list.length) {
+        questionsContainer.innerHTML = `<div class="bg-[#120609] border border-emerald-500/30 rounded-2xl p-6 text-center space-y-2">
+          <p class="text-emerald-300 font-black text-base">${activeQuestionType === "mistakes" ? "مفيش أخطاء محفوظة في المادة دي حالياً ✓" : "لا توجد أسئلة مطابقة للفلتر."}</p>
+          <p class="text-xs text-red-200/70">${activeQuestionType === "mistakes" ? "أي سؤال تغلط فيه أثناء الامتحان هيتسجل هنا تلقائياً للمراجعة." : "جرّب تغيير نوع الأسئلة من القائمة."}</p>
+        </div>`;
+        resultBox.classList.add("hidden");
+        updateProgress();
+        return;
+      }
 
       questionsContainer.innerHTML = list.map((q, i) => {
         const typeLabel = q.type === "mcq" ? "اختيار من متعدد" : q.type === "tf" ? "صح وخطأ" : "مقالي";
         const promptDir = isForeign ? 'dir="ltr" class="question-prompt ltr-prompt text-sm sm:text-base"' : 'class="question-prompt text-sm sm:text-base"';
+        const correctText = q.type === "essay" ? q.modelAnswer : q.options[q.answer];
         let body = "";
         let feedbackHtml = "";
         if (q.type === "essay") {
@@ -990,11 +1228,9 @@
             const matched = tokens.filter(w => normUser.includes(w)).length;
             const ratio = tokens.length ? matched / tokens.length : 0;
             const isClose = val.trim().length >= 8 && ratio >= 0.35;
-            if (isClose) {
-              feedbackHtml = `<div class="feedback-right">✓ إجابتك قريبة ومقبولة — الإجابة الصح هي: <strong>${q.modelAnswer}</strong></div>`;
-            } else {
-              feedbackHtml = `<div class="feedback-wrong">✗ الإجابة دي غلط — الإجابة الصح هي: <strong>${q.modelAnswer}</strong></div>`;
-            }
+            feedbackHtml = isClose
+              ? `<div class="feedback-right">✓ إجابتك قريبة ومقبولة — الإجابة الصح هي: <strong>${q.modelAnswer}</strong></div>`
+              : `<div class="feedback-wrong">✗ الإجابة دي غلط — الإجابة الصح هي: <strong>${q.modelAnswer}</strong></div>`;
           }
         } else {
           const opts = q.options || [];
@@ -1014,21 +1250,24 @@
             `;
           }).join("") + `</div>`;
           if (typeof picked === "number") {
-            if (picked === q.answer) {
-              feedbackHtml = `<div class="feedback-right">✓ إجابة صحيحة</div>`;
-            } else {
-              feedbackHtml = `<div class="feedback-wrong">✗ الإجابة دي غلط — الصح هو: <strong>${opts[q.answer]}</strong></div>`;
-            }
+            feedbackHtml = picked === q.answer
+              ? `<div class="feedback-right">✓ إجابة صحيحة</div>`
+              : `<div class="feedback-wrong">✗ الإجابة دي غلط — الصح هو: <strong>${opts[q.answer]}</strong></div>`;
           }
         }
         return `
           <div class="p-4 rounded-2xl bg-[#17070c] border border-red-900/50">
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="q-type-pill">${typeLabel}</span>
-              <span class="text-xs font-extrabold text-red-300">سؤال ${i + 1}</span>
+              <div class="flex items-center gap-2">
+                <span class="q-type-pill">${typeLabel}</span>
+                <span class="text-xs font-extrabold text-red-300">سؤال ${i + 1}</span>
+              </div>
+              <button type="button" onclick="window.toggleQuestionAnswer(${q._idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 cursor-pointer shrink-0">الإجابة</button>
             </div>
             <div ${promptDir}>${q.q}</div>
-            <div class="answer-zone">${body}${feedbackHtml}</div>
+            <div class="answer-zone">${body}${feedbackHtml}
+              <div id="qQuickAns_${q._idx}" class="hidden feedback-right">الإجابة الصحيحة: <strong>${correctText}</strong></div>
+            </div>
           </div>
         `;
       }).join("");
@@ -1036,6 +1275,7 @@
       questionsContainer.querySelectorAll("textarea[data-essay-idx]").forEach(ta => {
         ta.addEventListener("input", () => {
           essayAnswers[Number(ta.dataset.essayIdx)] = ta.value;
+          saveExamProgress(false);
           updateProgress();
         });
       });
@@ -1044,20 +1284,47 @@
       updateProgress();
     }
 
-    window.checkEssayAnswer = function(qIdx) { essayChecked[qIdx] = true; renderExamQuestions(); updateProgress(); };
-    window.editEssayAnswer = function(qIdx) { essayChecked[qIdx] = false; renderExamQuestions(); };
-    window.pickAnswer = function(qIdx, optIdx) { userAnswers[qIdx] = optIdx; renderExamQuestions(); };
+    window.toggleQuestionAnswer = function(qIdx) {
+      const box = document.getElementById(`qQuickAns_${qIdx}`);
+      if (box) box.classList.toggle("hidden");
+    };
+    window.checkEssayAnswer = function(qIdx) { essayChecked[qIdx] = true; saveExamProgress(false); renderExamQuestions(); updateProgress(); };
+    window.editEssayAnswer = function(qIdx) { essayChecked[qIdx] = false; saveExamProgress(false); renderExamQuestions(); };
+    window.pickAnswer = function(qIdx, optIdx) {
+      userAnswers[qIdx] = optIdx;
+      const q = BANK[currentExamKey]?.questions[qIdx];
+      if (q) {
+        if (optIdx === q.answer) clearMistake(currentExamKey, qIdx);
+        else recordMistake(currentExamKey, qIdx);
+      }
+      saveExamProgress(false);
+      renderExamQuestions();
+    };
 
     window.startExam = function(key) {
       currentExamKey = BANK[key] ? key : "quality_mgmt";
       activeQuestionType = "all"; questionTypeFilter.value = "all";
-      userAnswers = {}; essayAnswers = {}; essayChecked = {};
       switchTab("exams"); renderSubjectOptions();
+    };
+
+    window.startMistakesRetake = function() {
+      const mSet = loadMistakes(currentExamKey);
+      if (!mSet.size) return;
+      activeQuestionType = "mistakes";
+      questionTypeFilter.value = "mistakes";
+      renderExamQuestions();
+      questionsContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.clearSubjectMistakes = function() {
+      localStorage.removeItem(getMistakesKey(currentExamKey));
+      if (activeQuestionType === "mistakes") { activeQuestionType = "all"; questionTypeFilter.value = "all"; }
+      renderExamQuestions();
     };
 
     subjectSelect.addEventListener("change", () => {
       currentExamKey = subjectSelect.value;
-      userAnswers = {}; essayAnswers = {}; essayChecked = {};
+      loadSavedProgressForSubject(currentExamKey);
       renderExamQuestions();
     });
 
@@ -1065,21 +1332,37 @@
 
     function showExamResult(modeLabel = "النتيجة") {
       const subj = BANK[currentExamKey];
-      const qs = subj.questions || [];
-      const gradable = qs.filter(q => q.type !== "essay");
+      const list = getFilteredQuestions();
+      const gradable = list.filter(q => q.type !== "essay");
       let correct = 0;
-      gradable.forEach((q, idx) => { if (userAnswers[idx] === q.answer) correct++; });
+      const mSet = loadMistakes(currentExamKey);
+      gradable.forEach((q) => {
+        if (userAnswers[q._idx] === q.answer) {
+          correct++; mSet.delete(q._idx);
+        } else if (typeof userAnswers[q._idx] === "number") {
+          mSet.add(q._idx);
+        }
+      });
+      saveMistakes(currentExamKey, mSet);
       const pct = gradable.length ? Math.round((correct / gradable.length) * 100) : 0;
 
       completedSubjects.add(currentExamKey);
       localStorage.setItem("kma27_y2_completed", JSON.stringify([...completedSubjects]));
-      document.getElementById("completedCount").textContent = `${completedSubjects.size} / ${PDF_SUMMARIES.length}`;
+      renderPdfCards();
 
-      const reviewHtml = qs.map((q, idx) => {
+      const remainingMistakes = loadMistakes(currentExamKey).size;
+      const mistakesBtns = remainingMistakes
+        ? `<div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" onclick="window.startMistakesRetake()" class="px-4 py-2 rounded-xl crimson-gradient text-white text-xs font-black cursor-pointer">امتحان تاني في اللي غلطت فيه (${remainingMistakes})</button>
+            <button type="button" onclick="window.clearSubjectMistakes()" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/35 text-xs font-extrabold cursor-pointer">مسح سجل الأخطاء</button>
+          </div>`
+        : "";
+
+      const reviewHtml = list.map((q, idx) => {
         if (q.type === "essay") {
           return `<div class="p-3 rounded-xl bg-[#120609] border border-red-900/50 text-xs"><div class="font-bold text-red-200 mb-1">${idx + 1}. ${q.q}</div><div class="text-emerald-300">الإجابة النموذجية: ${q.modelAnswer}</div></div>`;
         }
-        const picked = userAnswers[idx];
+        const picked = userAnswers[q._idx];
         const ok = picked === q.answer;
         return `<div class="p-3 rounded-xl bg-[#120609] border ${ok ? "border-emerald-600/50" : "border-rose-600/50"} text-xs"><div class="font-bold text-red-100 mb-1">${idx + 1}. ${q.q}</div><div class="${ok ? "text-emerald-300" : "text-rose-300"}">${ok ? "✓ إجابة صحيحة" : "✗ إجابة غير مطابقة"} — الصحيح: ${q.options[q.answer]}</div></div>`;
       }).join("");
@@ -1089,6 +1372,7 @@
           <div class="text-sm font-bold text-red-200">${modeLabel} — ${subj.name}</div>
           <div class="text-3xl font-black text-white mt-1">${correct} / ${gradable.length} (${pct}%)</div>
           <div class="text-xs text-red-200/75 mt-1">تم عرض الإجابات النموذجية للأسئلة المقالية أيضاً.</div>
+          ${mistakesBtns}
         </div>
         <div class="space-y-2 max-h-96 overflow-y-auto pr-1">${reviewHtml}</div>
       `;
@@ -1099,15 +1383,12 @@
     document.getElementById("submitExamBtn").addEventListener("click", () => showExamResult("نتيجة التسليم"));
     document.getElementById("stopExamBtn").addEventListener("click", () => showExamResult("نتيجة الإيقاف"));
     document.getElementById("topStopExamBtn").addEventListener("click", () => showExamResult("عرض النتيجة"));
-
-    document.getElementById("saveProgressBtn").addEventListener("click", () => {
-      localStorage.setItem(`kma27_y2_prog_${currentExamKey}`, JSON.stringify({ userAnswers, essayAnswers, essayChecked }));
-      document.getElementById("saveStatusText").textContent = "تم حفظ تقدمك بنجاح على هذا الجهاز.";
-    });
+    document.getElementById("saveProgressBtn").addEventListener("click", () => saveExamProgress(true));
 
     document.getElementById("resetExamBtn").addEventListener("click", () => {
       userAnswers = {}; essayAnswers = {}; essayChecked = {};
-      localStorage.removeItem(`kma27_y2_prog_${currentExamKey}`);
+      localStorage.removeItem(getProgressKey(currentExamKey));
+      if (activeQuestionType === "mistakes") localStorage.removeItem(getMistakesKey(currentExamKey));
       renderExamQuestions();
     });
   </script>
